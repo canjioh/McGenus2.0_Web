@@ -1,10 +1,10 @@
 /* Logica dell'interfaccia statica di McGenus. */
 
-import { genusOfArcs, genusTrace, fingerprintMatrix, twoPointGenus } from "./genus.js";
-import * as fmt from "./formats.js";
-import * as dia from "./diagrams.js";
-import * as fold from "./fold.js";
-import { init as initLingua, t, linguaCorrente } from "./i18n.js";
+import { genusOfArcs, genusTrace, fingerprintMatrix, twoPointGenus } from "./genus.js?v=5e2922f1";
+import * as fmt from "./formats.js?v=00380e18";
+import * as dia from "./diagrams.js?v=dd54fed5";
+import * as fold from "./fold.js?v=ba91eb78";
+import { init as initLingua, t, linguaCorrente } from "./i18n.js?v=1409341a";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c =>

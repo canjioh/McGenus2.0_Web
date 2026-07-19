@@ -96,6 +96,15 @@
   .nozioni .dato{margin-top:14px; padding-top:14px; border-top:1px solid var(--line);
     font-size:13px}
 
+  .nozioni .fig{margin:0 0 14px; padding:14px 16px; background:var(--panel);
+    border:1px solid var(--line); border-radius:10px}
+  .nozioni .fig .et{font-size:10.5px; font-family:var(--mono); color:var(--muted);
+    margin-top:9px; display:block; letter-spacing:.02em}
+  .nozioni .spicca .riga{display:flex; gap:28px; align-items:flex-start;
+    flex-wrap:wrap; margin-top:18px}
+  .nozioni .spicca .riga > div:first-child{flex:1 1 300px; min-width:0}
+  .nozioni .spicca .dato{margin-top:0; padding-top:0; border-top:0; flex:1 1 320px}
+
   /* ============ limiti ============ */
   table.lim{width:100%; border-collapse:collapse; margin-top:30px; font-size:14.5px}
   table.lim th{text-align:left; font-size:11px; text-transform:uppercase;
@@ -167,14 +176,17 @@
   <p class="guida" data-i18n="home.intro"></p>
 
   <div class="nozioni">
-    <div><h3><span data-i18n="th.1.h"></span></h3><p data-i18n="th.1.p"></p></div>
-    <div><h3><span data-i18n="th.2.h"></span></h3><p data-i18n="th.2.p"></p></div>
-    <div><h3><span data-i18n="th.3.h"></span></h3><p data-i18n="th.3.p"></p></div>
-    <div><h3><span data-i18n="th.4.h"></span></h3><p data-i18n="th.4.p"></p></div>
+    <div><div class="fig" id="figNid"></div><h3><span data-i18n="th.1.h"></span></h3><p data-i18n="th.1.p"></p></div>
+    <div><div class="fig" id="figPk"></div><h3><span data-i18n="th.2.h"></span></h3><p data-i18n="th.2.p"></p></div>
+    <div><div class="fig" id="figTr"></div><h3><span data-i18n="th.3.h"></span></h3><p data-i18n="th.3.p"></p></div>
+    <div><div class="fig" id="figFp"></div><h3><span data-i18n="th.4.h"></span></h3><p data-i18n="th.4.p"></p></div>
     <div class="spicca">
       <h3><span data-i18n="th.5.h"></span></h3>
       <p data-i18n="th.5.p"></p>
-      <p class="dato" data-i18n="th.5.n"></p>
+      <div class="riga">
+        <div id="figConf"></div>
+        <p class="dato" data-i18n="th.5.n"></p>
+      </div>
     </div>
   </div>
 </div></section>
@@ -233,9 +245,10 @@
 </div></footer>
 
 <script type="module">
-import { arcDiagram } from "./js/diagrams.js";
-import { dotBracketToPairs } from "./js/formats.js";
-import { init as initLingua } from "./js/i18n.js";
+import { arcDiagram } from "./js/diagrams.js?v=dd54fed5";
+import { dotBracketToPairs } from "./js/formats.js?v=00380e18";
+import * as fig from "./js/figure.js?v=b1b8d249";
+import { init as initLingua, t } from "./js/i18n.js?v=1409341a";
 
 // La fascia e' output reale del motore su una struttura genus 1 (pseudonodo):
 // decorativa nell'intento, ma autentica nel contenuto.
@@ -254,7 +267,27 @@ svg.querySelectorAll("path").forEach((p, i) => {
   p.setAttribute("stroke-width", "2");
 });
 
+
+// Le figure delle nozioni sono generate dal motore vero, non disegnate:
+// i valori che mostrano sono quelli calcolati.
+const PAIRS = dotBracketToPairs(DBN), N = DBN.length;
+function disegnaFigure(){
+  const nid = fig.figNidificata(), pk = fig.figPseudonodo();
+  const tr  = fig.figTrace(PAIRS, N), fp = fig.figFingerprint(PAIRS, N);
+  document.getElementById("figNid").innerHTML = nid.svg
+    + `<span class="et">${t("fig.g0")}</span>`;
+  document.getElementById("figPk").innerHTML = pk.svg
+    + `<span class="et">${t("fig.g1")}</span>`;
+  document.getElementById("figTr").innerHTML = tr.svg
+    + `<span class="et">g(i) · ${N} nt · g = ${tr.fine}</span>`;
+  document.getElementById("figFp").innerHTML = fp.svg
+    + `<span class="et">g(i, j) · max ${fp.gmax}</span>`;
+  document.getElementById("figConf").innerHTML =
+    fig.figConfronto({ pred: t("fig.pred"), sper: t("fig.sper") });
+}
+document.addEventListener("linguacambiata", disegnaFigure);
 initLingua();
+disegnaFigure();
 </script>
 </body>
 </html>
