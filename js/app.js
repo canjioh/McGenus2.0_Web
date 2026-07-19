@@ -4,7 +4,7 @@ import { genusOfArcs, genusTrace, fingerprintMatrix, twoPointGenus } from "./gen
 import * as fmt from "./formats.js?v=00380e18";
 import * as dia from "./diagrams.js?v=dd54fed5";
 import * as fold from "./fold.js?v=ba91eb78";
-import { init as initLingua, t, linguaCorrente } from "./i18n.js?v=1409341a";
+import { init as initLingua, t, linguaCorrente } from "./i18n.js?v=6a081f01";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c =>
@@ -12,7 +12,14 @@ const esc = s => String(s).replace(/[&<>"]/g, c =>
 const fmtSec = s => s < 60 ? s.toFixed(1).replace(".", ",") + " s"
                            : Math.floor(s / 60) + " min " + Math.round(s % 60) + " s";
 
-const MAX_FOLD = 250;   // oltre, la predizione nel browser non e' ragionevole
+const MAX_FOLD = 250;
+
+/** Analisi richieste dalle caselle di selezione. */
+const scelte = () => ({
+  trace: $("#anTrace").checked,
+  fingerprint: $("#anFp").checked,
+  diagrammi: $("#anDig").checked,
+});   // oltre, la predizione nel browser non e' ragionevole
 
 const ES_SEQ = "GAGCCCUGGGAGGCUCGCUGUUCCCAGACAGC";
 const ES_STRUCT = "GAGCCCUGGGAGGCUCGCUGUUCCCAGACAGC\n((((([[[[[.)))))(((((.]]]]])))))";
@@ -75,6 +82,7 @@ function onInput(nomeFile = "") {
   IMPORTATO = null;
   const testo = $("#seq").value;
   $("#loaded").classList.add("hidden");
+  $("#anBox").classList.add("hidden");
   $("#runStruct").classList.add("hidden");
   $("#foldBox").classList.add("hidden");
   if (!testo.trim()) return;
@@ -100,6 +108,7 @@ function onInput(nomeFile = "") {
         ? t("msg.conStruct", { n: rec.pairs.length })
         : t("msg.soloSeq")) + `</div>`;
   $("#loaded").classList.remove("hidden");
+  $("#anBox").classList.remove("hidden");
 
   if (conStruttura) $("#runStruct").classList.remove("hidden");
   else {
@@ -176,7 +185,7 @@ $("#runFold").onclick = async () => {
       nsub: parseInt($("#nsub").value),
       sph: parseInt($("#sph").value),
       move: "heatbath",
-      fingerprint: sequenza.length <= 400,
+      fingerprint: scelte().fingerprint && sequenza.length <= 400,
     }, {
       stato: t => { $("#progPhase").textContent = t; },
       avanzamento: (f, fase) => {
@@ -233,10 +242,16 @@ function render() {
     });
   }
 
-  disegnaDiagramma();
-  disegnaTrace();
-  disegnaFingerprint();
-  preparaDuePunti();
+  const sc = scelte();
+  const scheda = sel => document.querySelector(sel).closest(".card");
+  scheda("#traceBox").classList.toggle("hidden", !sc.trace);
+  scheda("#digBox").classList.toggle("hidden", !sc.diagrammi);
+  scheda("#fpWrap").classList.toggle("hidden", !sc.fingerprint);
+
+  if (sc.diagrammi) disegnaDiagramma();
+  if (sc.trace) disegnaTrace();
+  disegnaFingerprint();          // gestisce da se' il caso non richiesta
+  preparaDuePunti();             // funziona anche senza fingerprint
   collegaDownload();
 }
 
@@ -309,6 +324,7 @@ function disegnaTrace() {
 // --- fingerprint
 function disegnaFingerprint() {
   const d = DATI, n = d.sequenza.length;
+  if (!scelte().fingerprint) { FP = null; FP_IMG = null; return; }
   FP = fingerprintMatrix(d.strutture[SEL].pairs, n);
   const cv = $("#fpCanvas"), cap = $("#fpCap");
   let gmax = 0;
@@ -438,6 +454,9 @@ function collegaDownload() {
 // --- lingua -------------------------------------------------------------
 // al cambio lingua i testi statici li aggiorna i18n; qui si rigenerano quelli
 // prodotti da JavaScript (statistiche, didascalie, note), se ci sono risultati
+["anTrace","anFp","anDig"].forEach(id =>
+  $("#" + id).addEventListener("change", () => { if (DATI) render(); }));
+
 document.addEventListener("linguacambiata", () => {
   // onInput() chiama nascondiMsg(), che azzera ULTIMO_MSG: va salvato prima,
   // altrimenti il messaggio sparisce invece di ritradursi

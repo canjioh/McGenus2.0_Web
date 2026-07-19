@@ -111,6 +111,10 @@
   .tp-meta b{font-family:var(--mono)}
   input.rng{padding:0; background:transparent; border:0; accent-color:var(--accent)}
   #fpWrap{position:relative}
+  .checks{display:flex; flex-direction:column; gap:7px; margin-top:4px}
+  .checks label{display:flex; align-items:center; gap:8px; margin:0;
+    color:var(--ink); font-size:13px; cursor:pointer}
+  .checks input{width:auto; margin:0}
   .lang{font-size:12.5px; font-weight:600; cursor:pointer; background:transparent;
     color:var(--accent); border:1px solid var(--line); border-radius:99px;
     padding:5px 13px; font-family:inherit; margin-left:auto}
@@ -147,6 +151,16 @@
                accept=".txt,.fa,.fasta,.fna,.seq,.ct,.bpseq,.dbn,.db,.out"/>
       </div>
       <div id="loaded" class="loaded hidden"></div>
+
+      <div id="anBox" class="hidden">
+        <h2 style="margin-top:20px" data-i18n="app.h.an"></h2>
+        <div class="checks">
+          <label><input type="checkbox" id="anTrace" checked/> <span data-i18n="app.an.trace"></span></label>
+          <label><input type="checkbox" id="anFp" checked/> <span data-i18n="app.an.fp"></span></label>
+          <label><input type="checkbox" id="anDig" checked/> <span data-i18n="app.an.dig"></span></label>
+        </div>
+        <p class="note" data-i18n="app.an.nota"></p>
+      </div>
 
       <button id="runStruct" class="hidden" data-i18n="app.btn.runStruct"></button>
 
@@ -255,6 +269,6 @@
     </div>
   </section>
 </main>
-<script type="module" src="./js/app.js?v=09f3cb8a"></script>
+<script type="module" src="./js/app.js?v=41b8e9fe"></script>
 </body>
 </html>

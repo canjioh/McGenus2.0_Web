@@ -7,7 +7,7 @@
 
 import { genusOfArcs, genusTrace, fingerprintMatrix } from "./genus.js?v=5e2922f1";
 
-const BLU = "#2f6fb2", ARA = "#c8582a", GRIGIO = "var(--mcg-backbone,#9aa0a6)";
+const BLU = "#0072B2", ARA = "#D55E00", GRIGIO = "var(--mcg-backbone,#9aa0a6)";
 
 const svg = (w, h, corpo, extra = "") =>
   `<svg viewBox="0 0 ${w} ${h}" width="100%" ${extra} aria-hidden="true"
@@ -93,7 +93,7 @@ export function figFingerprint(pairs, n) {
   for (let i = 0; i < n; i++) for (let j = i; j < n; j++) {
     const t = gmax ? G[i][j]/gmax : 0;
     const c = G[i][j] === 0 ? "var(--line)"
-      : `rgb(${Math.round(47+(200-47)*t)},${Math.round(111+(88-111)*t)},${Math.round(178+(42-178)*t)})`;
+      : `rgb(${Math.round(0+(213-0)*t)},${Math.round(114+(94-114)*t)},${Math.round(178+(0-178)*t)})`;
     s += `<rect x="${(j*cell).toFixed(2)}" y="${(i*cell).toFixed(2)}"
            width="${cell.toFixed(2)}" height="${cell.toFixed(2)}" fill="${c}"/>`;
   }
@@ -117,4 +117,23 @@ export function figConfronto(etichette) {
            font-family="ui-monospace,monospace">${d.v.toFixed(1)}</text>`;
   });
   return svg(W, H, s);
+}
+
+
+/** 00 — lo sviluppo che ordina le strutture per genus: g = 0, 1, 2 a confronto. */
+export function figGerarchia() {
+  const casi = [
+    { p: [[0,7],[1,6],[2,5]], n: 8 },                       // annidata
+    { p: [[0,4],[2,6]],       n: 8 },                       // pseudonodo
+    { p: [[0,4],[2,6],[8,12],[10,14]], n: 16 },             // due pseudonodi
+  ];
+  const celle = casi.map(c => {
+    const g = genusOfArcs(c.p, c.n);
+    return `<div style="flex:1;min-width:0">
+        ${archi(c.p, c.n, 150, 52, 1.7)}
+        <div style="font:11px ui-monospace,monospace;color:var(--muted);
+             margin-top:6px;text-align:center">N<sup>−2·${g}</sup> · g = ${g}</div>
+      </div>`;
+  }).join("");
+  return `<div style="display:flex;gap:12px;align-items:flex-start">${celle}</div>`;
 }

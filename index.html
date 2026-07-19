@@ -7,15 +7,15 @@
 <meta name="description" content="Analisi topologica di strutture RNA: genus, genus trace, fingerprint matrix e diagrammi, direttamente nel browser."/>
 <style>
   :root{
-    --bg:#f6f6f2; --panel:#fff; --ink:#15171a; --muted:#6b7076;
-    --line:#e0e0d6; --accent:#2f6fb2; --accent2:#c8582a; --ok:#3f9a5c;
+    --bg:#faf9f5; --panel:#fff; --ink:#15171a; --muted:#6b7076;
+    --line:#e3e1d8; --accent:#0072B2; --accent2:#D55E00; --ok:#009E73;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --mcg-backbone:#9aa0a6; --mcg-base:#3a3f45; --mcg-label:#5a6067;
     --hero:#101317; --hero-ink:#f0eee9;
   }
   @media (prefers-color-scheme: dark){
     :root{ --bg:#101317; --panel:#181c21; --ink:#eceae5; --muted:#98a0a8;
-      --line:#262c33; --accent:#6ea8e0; --accent2:#e08a5c;
+      --line:#262c33; --accent:#56B4E9; --accent2:#E69F00;
       --mcg-backbone:#6e767e; --mcg-base:#c3c8cd; --mcg-label:#98a0a8;
       --hero:#0b0d10; --hero-ink:#f0eee9; }
   }
@@ -37,7 +37,7 @@
   .hero .top{display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:22px 0 0}
   .hero .marchio{font-size:15px; font-weight:660; letter-spacing:-.1px}
   .badge{font-size:10px; font-weight:700; letter-spacing:.13em;
-    border:1px solid currentColor; border-radius:99px; padding:3px 9px; color:#e08a5c}
+    border:1px solid currentColor; border-radius:99px; padding:3px 9px; color:#E69F00}
   .lang{margin-left:auto; font:inherit; font-size:12.5px; font-weight:600;
     cursor:pointer; background:transparent; color:#f0eee9;
     border:1px solid #ffffff33; border-radius:99px; padding:6px 14px}
@@ -45,7 +45,7 @@
 
   .hero h1{font-size:clamp(38px,7vw,76px); line-height:1.03; margin:52px 0 0;
     font-weight:700; letter-spacing:-.03em; max-width:16ch}
-  .hero h1 em{font-style:normal; color:#e08a5c}
+  .hero h1 em{font-style:normal; color:#E69F00}
   .hero .tag{font-size:clamp(15px,2vw,19px); color:#f0eee9b0; margin:20px 0 0;
     max-width:46ch; line-height:1.5}
   .hero .attr{font-size:12.5px; color:#f0eee980; margin:26px 0 0; max-width:62ch;
@@ -73,6 +73,13 @@
     flex-wrap:wrap; margin-top:26px; font-size:12px; color:var(--muted)}
   .formula .ann b{display:block; font-family:var(--mono); font-size:15px;
     color:var(--ink); font-weight:500; margin-bottom:3px}
+  .formula .eq .s{color:var(--accent)}
+  .formula .eq .piu{opacity:.45}
+  .formula .chiosa{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:26px 44px; margin-top:44px; text-align:left; max-width:900px;
+    margin-left:auto; margin-right:auto}
+  .formula .chiosa p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.62}
+  .formula .chiosa .fx{font-family:var(--mono); color:var(--ink)}
 
   /* ============ sezioni a tutta pagina ============ */
   .sez{padding:72px 0; border-bottom:1px solid var(--line)}
@@ -104,6 +111,32 @@
     flex-wrap:wrap; margin-top:18px}
   .nozioni .spicca .riga > div:first-child{flex:1 1 300px; min-width:0}
   .nozioni .spicca .dato{margin-top:0; padding-top:0; border-top:0; flex:1 1 320px}
+
+  .teoria{margin-top:46px; counter-reset:n}
+  .teoria article{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,340px);
+    gap:38px; align-items:start; padding:34px 0; border-top:1px solid var(--line)}
+  @media (max-width:820px){ .teoria article{grid-template-columns:1fr; gap:22px} }
+  .teoria h3{font-size:17px; margin:0 0 10px; font-weight:640;
+    display:flex; align-items:baseline; gap:11px}
+  .teoria h3::before{content:counter(n,decimal-leading-zero); counter-increment:n;
+    font-family:var(--mono); font-size:11.5px; color:var(--accent2); font-weight:700}
+  .teoria p{margin:0; font-size:15px; color:var(--muted); line-height:1.68; max-width:62ch}
+  .teoria .fx{font-family:var(--mono); color:var(--ink); font-size:13.5px}
+  .teoria .fig{background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; padding:15px 17px}
+  .teoria .fig.due{display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center}
+  .teoria .fig .et{font-size:10.5px; font-family:var(--mono); color:var(--muted);
+    margin-top:9px; display:block}
+  .teoria .spicca .txt{background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; padding:22px 24px}
+  .teoria .dato{margin-top:14px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:13.5px}
+  .aside{margin-top:44px; padding:24px 26px; border-left:2px solid var(--accent);
+    background:var(--panel); border-radius:0 10px 10px 0; max-width:760px}
+  .aside h4{margin:0 0 8px; font-size:14px; font-weight:640}
+  .aside p{margin:0; font-size:14px; color:var(--muted); line-height:1.62}
+  .aside .eu{font-family:var(--mono); font-size:16px; color:var(--ink);
+    margin-top:14px; letter-spacing:-.01em}
 
   /* ============ limiti ============ */
   table.lim{width:100%; border-collapse:collapse; margin-top:30px; font-size:14.5px}
@@ -156,38 +189,47 @@
   <div class="banda"><div id="banda"></div><div class="fade"></div></div>
 </section>
 
-<!-- ============ formula ============ -->
+<!-- ============ equazione centrale ============ -->
 <section class="formula"><div class="wrap">
-  <p class="occhiello" data-i18n="eu.occhiello"></p>
-  <p class="eq">χ = <span class="v">V</span> − <span class="v">E</span> + <span class="v">F</span>
-     = 2 − 2<span class="g">g</span> − <span class="g">p</span></p>
+  <p class="occhiello" data-i18n="eq.occhiello"></p>
+  <p class="eq">F<sub>S</sub> = <span class="s">Σ</span><sub>i</sub>
+     <span class="s">σ</span><sub>i</sub> ΔF(h<sub>i</sub>)
+     <span class="piu">+</span> <span class="g">μ</span> · <span class="g">g</span>(S)</p>
   <div class="ann">
-    <div><b>χ</b><span data-i18n="eu.ann.chi"></span></div>
-    <div><b>V, E, F</b><span data-i18n="eu.ann.vef"></span></div>
-    <div><b>g</b><span data-i18n="eu.ann.g"></span></div>
-    <div><b>p</b><span data-i18n="eu.ann.p"></span></div>
+    <div><b>ΔF(h<sub>i</sub>)</b><span data-i18n="eq.leg1"></span></div>
+    <div><b>σ<sub>i</sub></b><span data-i18n="eq.leg2"></span></div>
+    <div><b>μ</b><span data-i18n="eq.leg3"></span></div>
+    <div><b>g(S)</b><span data-i18n="eq.leg4"></span></div>
+  </div>
+  <div class="chiosa">
+    <p data-i18n="eq.mu"></p>
+    <p data-i18n="eq.mu2"></p>
   </div>
 </div></section>
 
-<!-- ============ che cosa misura ============ -->
+<!-- ============ teoria ============ -->
 <section class="sez"><div class="wrap">
   <p class="occhiello" data-i18n="th.occhiello"></p>
   <h2 data-i18n="th.tit"></h2>
-  <p class="guida" data-i18n="home.intro"></p>
 
-  <div class="nozioni">
-    <div><div class="fig" id="figNid"></div><h3><span data-i18n="th.1.h"></span></h3><p data-i18n="th.1.p"></p></div>
-    <div><div class="fig" id="figPk"></div><h3><span data-i18n="th.2.h"></span></h3><p data-i18n="th.2.p"></p></div>
-    <div><div class="fig" id="figTr"></div><h3><span data-i18n="th.3.h"></span></h3><p data-i18n="th.3.p"></p></div>
-    <div><div class="fig" id="figFp"></div><h3><span data-i18n="th.4.h"></span></h3><p data-i18n="th.4.p"></p></div>
-    <div class="spicca">
-      <h3><span data-i18n="th.5.h"></span></h3>
-      <p data-i18n="th.5.p"></p>
-      <div class="riga">
-        <div id="figConf"></div>
-        <p class="dato" data-i18n="th.5.n"></p>
-      </div>
-    </div>
+  <div class="teoria">
+    <article><div class="txt"><h3 data-i18n="th.a.h"></h3><p data-i18n="th.a.p"></p></div>
+      <div class="fig" id="figMat"></div></article>
+    <article><div class="txt"><h3 data-i18n="th.b.h"></h3><p data-i18n="th.b.p"></p></div>
+      <div class="fig" id="figNid"></div></article>
+    <article><div class="txt"><h3 data-i18n="th.c.h"></h3><p data-i18n="th.c.p"></p></div>
+      <div class="fig" id="figPk"></div></article>
+    <article><div class="txt"><h3 data-i18n="th.d.h"></h3><p data-i18n="th.d.p"></p></div>
+      <div class="fig due" id="figTrFp"></div></article>
+    <article class="spicca"><div class="txt"><h3 data-i18n="th.e.h"></h3>
+        <p data-i18n="th.e.p"></p><p class="dato" data-i18n="th.e.n"></p></div>
+      <div class="fig" id="figConf"></div></article>
+  </div>
+
+  <div class="aside">
+    <h4 data-i18n="th.eu.h"></h4>
+    <p data-i18n="th.eu.p"></p>
+    <p class="eu">χ = V − E + F = 2 − 2g − p</p>
   </div>
 </div></section>
 
@@ -247,8 +289,8 @@
 <script type="module">
 import { arcDiagram } from "./js/diagrams.js?v=dd54fed5";
 import { dotBracketToPairs } from "./js/formats.js?v=00380e18";
-import * as fig from "./js/figure.js?v=b1b8d249";
-import { init as initLingua, t } from "./js/i18n.js?v=1409341a";
+import * as fig from "./js/figure.js?v=f070252f";
+import { init as initLingua, t } from "./js/i18n.js?v=6a081f01";
 
 // La fascia e' output reale del motore su una struttura genus 1 (pseudonodo):
 // decorativa nell'intento, ma autentica nel contenuto.
@@ -268,20 +310,19 @@ svg.querySelectorAll("path").forEach((p, i) => {
 });
 
 
-// Le figure delle nozioni sono generate dal motore vero, non disegnate:
-// i valori che mostrano sono quelli calcolati.
+// Le figure sono generate dal motore vero, non disegnate: i valori mostrati
+// (genus, massimi, gradini) escono dal calcolo.
 const PAIRS = dotBracketToPairs(DBN), N = DBN.length;
 function disegnaFigure(){
   const nid = fig.figNidificata(), pk = fig.figPseudonodo();
   const tr  = fig.figTrace(PAIRS, N), fp = fig.figFingerprint(PAIRS, N);
-  document.getElementById("figNid").innerHTML = nid.svg
-    + `<span class="et">${t("fig.g0")}</span>`;
-  document.getElementById("figPk").innerHTML = pk.svg
-    + `<span class="et">${t("fig.g1")}</span>`;
-  document.getElementById("figTr").innerHTML = tr.svg
-    + `<span class="et">g(i) · ${N} nt · g = ${tr.fine}</span>`;
-  document.getElementById("figFp").innerHTML = fp.svg
-    + `<span class="et">g(i, j) · max ${fp.gmax}</span>`;
+  const et  = x => `<span class="et">${x}</span>`;
+  document.getElementById("figMat").innerHTML = fig.figGerarchia();
+  document.getElementById("figNid").innerHTML = nid.svg + et(t("fig.g0"));
+  document.getElementById("figPk").innerHTML  = pk.svg  + et(t("fig.g1"));
+  document.getElementById("figTrFp").innerHTML =
+      `<div>${tr.svg}${et(`g(i) · ${N} nt · g = ${tr.fine}`)}</div>`
+    + `<div>${fp.svg}${et("g(i, j)")}</div>`;
   document.getElementById("figConf").innerHTML =
     fig.figConfronto({ pred: t("fig.pred"), sper: t("fig.sper") });
 }

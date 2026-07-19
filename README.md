@@ -22,7 +22,7 @@ l'analisi topologica comparata da
 | import di ct / bpseq / dot-bracket / FASTA | JavaScript, nel browser | istantaneo |
 | **predizione della struttura** | **codice Python originale, via Pyodide** | secondi–minuti |
 
-La distinzione conta: l'analisi topologica non richiede il ripiegamento, quindi
+La distinzione conta: l'analisi topologica non richiede il folding, quindi
 è riscritta in JavaScript ed è immediata. La predizione invece esegue il
 **pacchetto Python vero**, compilato in WebAssembly da Pyodide — non una
 riscrittura approssimata, quindi i risultati sono quelli di McGenus.
