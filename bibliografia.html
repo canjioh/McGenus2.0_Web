@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bibliografia — McGenus Web</title>
+<meta name="description" content="Riferimenti teorici e computazionali dell'analisi topologica di strutture RNA."/>
+<style>
+  :root{
+    --bg:#f7f7f4; --panel:#fff; --ink:#1b1d1e; --muted:#6b7076;
+    --line:#dcdcd4; --accent:#2f6fb2; --accent2:#c8582a;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14171a; --panel:#1b1f23; --ink:#e8e6e1; --muted:#98a0a8;
+      --line:#2c3238; --accent:#6ea8e0; --accent2:#e08a5c; }
+  }
+  *{box-sizing:border-box}
+  html,body{max-width:100%; overflow-x:hidden}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:920px; margin:0 auto}
+  header{border-bottom:1px solid var(--line); background:var(--panel); padding:24px 22px}
+  header h1{margin:0; font-size:22px; font-weight:650}
+  header .tag{color:var(--muted); font-size:14px; margin:7px 0 0}
+  header .back{font-size:13px; margin:0 0 12px}
+  main{padding:28px 22px 50px}
+  .nota{background:var(--panel); border:1px solid var(--line); border-radius:9px;
+    padding:16px 18px; font-size:14px; color:var(--muted); line-height:1.6; margin-bottom:30px}
+  h2{font-size:13px; text-transform:uppercase; letter-spacing:.09em; color:var(--muted);
+    font-weight:650; margin:34px 0 4px; padding-bottom:8px; border-bottom:1px solid var(--line)}
+  h2 .n{color:var(--accent2); margin-right:8px; font-family:var(--mono)}
+  .sez-int{font-size:13.5px; color:var(--muted); margin:10px 0 16px; line-height:1.6}
+  ol{list-style:none; padding:0; margin:0}
+  li{padding:11px 0 11px 0; border-bottom:1px solid var(--line); font-size:14.5px; line-height:1.6}
+  li:last-child{border-bottom:0}
+  li .aut{font-weight:560}
+  li .tit{color:var(--ink)}
+  li .riv{color:var(--muted); font-style:italic}
+  li .doi{font-size:12.5px; font-family:var(--mono); word-break:break-all}
+  li.chiave{background:color-mix(in srgb,var(--accent) 8%,transparent);
+    border-left:3px solid var(--accent); padding-left:13px; border-radius:0 6px 6px 0}
+  li .perche{display:block; font-size:12.5px; color:var(--muted); margin-top:5px}
+  .lang{font-size:12.5px; font-weight:600; cursor:pointer; background:transparent;
+    color:var(--accent); border:1px solid var(--line); border-radius:99px;
+    padding:5px 13px; font-family:inherit}
+  .lang:hover{border-color:var(--accent)}
+  footer{border-top:1px solid var(--line); padding:20px 22px; color:var(--muted); font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="back" style="display:flex;align-items:center;gap:14px">
+    <a href="./index.html" data-i18n="nav.home">← McGenus Web</a>
+    <button class="lang" id="btnLingua" type="button" style="margin-left:auto">English</button>
+  </p>
+  <h1 data-i18n="bib.tit">Bibliografia</h1>
+  <p class="tag" data-i18n="bib.tag"></p>
+</div></header>
+
+<main><div class="wrap">
+  <p class="nota" data-i18n="bib.nota"></p>
+
+  <h2><span class="n">1</span><span data-i18n="bib.s1"></span></h2>
+  <p class="sez-int" data-i18n="bib.s1i"></p>
+  <ol>
+    <li><span class="aut">’t Hooft G</span> (1974). <span class="tit">A planar diagram theory for strong interactions.</span>
+      <span class="riv">Nucl Phys B</span> 72(3):461–473.
+      <span class="doi"><a href="https://doi.org/10.1016/0550-3213(74)90154-0" target="_blank" rel="noopener">10.1016/0550-3213(74)90154-0</a></span></li>
+    <li><span class="aut">Brézin E, Itzykson C, Parisi G, Zuber JB</span> (1978). <span class="tit">Planar diagrams.</span>
+      <span class="riv">Commun Math Phys</span> 59(1):35–51.</li>
+    <li><span class="aut">Bessis D, Itzykson C, Zuber JB</span> (1980). <span class="tit">Quantum field theory techniques in graphical enumeration.</span>
+      <span class="riv">Adv Appl Math</span> 1(2):109–157.</li>
+    <li><span class="aut">Bouttier J</span> (2011). <span class="tit">Matrix integrals and enumeration of maps.</span>
+      <span class="riv">The Oxford Handbook of Random Matrix Theory</span>, Oxford University Press.</li>
+  </ol>
+
+  <h2><span class="n">2</span><span data-i18n="bib.s2"></span></h2>
+  <p class="sez-int" data-i18n="bib.s2i"></p>
+  <ol>
+    <li class="chiave"><span class="aut">Orland H, Zee A</span> (2002). <span class="tit">RNA folding and large N matrix theory.</span>
+      <span class="riv">Nucl Phys B</span> 620(3):456–476.
+      <span class="doi"><a href="https://doi.org/10.1016/S0550-3213(01)00522-3" target="_blank" rel="noopener">10.1016/S0550-3213(01)00522-3</a></span>
+      <span class="perche" data-i18n="bib.p.orland"></span></li>
+    <li><span class="aut">Vernizzi G, Orland H, Zee A</span> (2004). <span class="tit">Prediction of RNA pseudoknots by Monte Carlo simulations.</span>
+      <span class="riv">preprint</span> arXiv:q-bio/0405014.</li>
+    <li><span class="aut">Pillsbury M, Orland H, Zee A</span> (2005). <span class="tit">Steepest descent calculation of RNA pseudoknots.</span>
+      <span class="riv">Phys Rev E</span> 72:011911.
+      <span class="doi"><a href="https://doi.org/10.1103/PhysRevE.72.011911" target="_blank" rel="noopener">10.1103/PhysRevE.72.011911</a></span></li>
+    <li><span class="aut">Vernizzi G, Orland H, Zee A</span> (2005). <span class="tit">Enumeration of RNA structures by matrix models.</span>
+      <span class="riv">Phys Rev Lett</span> 94:168103.
+      <span class="doi"><a href="https://doi.org/10.1103/PhysRevLett.94.168103" target="_blank" rel="noopener">10.1103/PhysRevLett.94.168103</a></span></li>
+    <li><span class="aut">Vernizzi G, Ribeca P, Orland H, Zee A</span> (2006). <span class="tit">Topology of pseudoknotted homopolymers.</span>
+      <span class="riv">Phys Rev E</span> 73:031902.
+      <span class="doi"><a href="https://doi.org/10.1103/PhysRevE.73.031902" target="_blank" rel="noopener">10.1103/PhysRevE.73.031902</a></span></li>
+    <li><span class="aut">Vernizzi G, Orland H, Zee A</span> (2016). <span class="tit">Classification and predictions of RNA pseudoknots based on topological invariants.</span>
+      <span class="riv">Phys Rev E</span> 94:042410.
+      <span class="doi"><a href="https://doi.org/10.1103/PhysRevE.94.042410" target="_blank" rel="noopener">10.1103/PhysRevE.94.042410</a></span></li>
+    <li><span class="aut">Garg I, Deo N</span> (2009). <span class="tit">A random matrix approach to RNA folding with interaction.</span>
+      <span class="riv">Pramana-J Phys</span> 73:533–541.
+      <span class="doi"><a href="https://doi.org/10.1007/s12043-009-0105-9" target="_blank" rel="noopener">10.1007/s12043-009-0105-9</a></span></li>
+    <li><span class="aut">dell’Erba MG, Zemba GR</span> (2009). <span class="tit">Thermodynamics of a model for RNA folding.</span>
+      <span class="riv">Phys Rev E</span> 79:011913.
+      <span class="doi"><a href="https://doi.org/10.1103/PhysRevE.79.011913" target="_blank" rel="noopener">10.1103/PhysRevE.79.011913</a></span></li>
+  </ol>
+
+  <h2><span class="n">3</span><span data-i18n="bib.s3"></span></h2>
+  <p class="sez-int" data-i18n="bib.s3i"></p>
+  <ol>
+    <li><span class="aut">Bon M, Vernizzi G, Orland H, Zee A</span> (2008). <span class="tit">Topological classification of RNA structures.</span>
+      <span class="riv">J Mol Biol</span> 379(4):900–911.
+      <span class="doi"><a href="https://doi.org/10.1016/j.jmb.2008.04.033" target="_blank" rel="noopener">10.1016/j.jmb.2008.04.033</a></span></li>
+    <li><span class="aut">Bon M, Orland H</span> (2010). <span class="tit">Prediction of RNA secondary structures with pseudoknots.</span>
+      <span class="riv">Phys A Stat Mech Appl</span> 389(15):2987–2992.</li>
+    <li><span class="aut">Bon M, Orland H</span> (2011). <span class="tit">TT2NE: a novel algorithm to predict RNA secondary structures with pseudoknots.</span>
+      <span class="riv">Nucleic Acids Res</span> 39(14):e93.
+      <span class="doi"><a href="https://doi.org/10.1093/nar/gkr240" target="_blank" rel="noopener">10.1093/nar/gkr240</a></span></li>
+    <li class="chiave"><span class="aut">Bon M, Micheletti C, Orland H</span> (2012). <span class="tit">McGenus: a Monte Carlo algorithm to predict RNA secondary structures with pseudoknots.</span>
+      <span class="riv">Nucleic Acids Res</span> 41(3):1895–1900.
+      <span class="doi"><a href="https://doi.org/10.1093/nar/gks1204" target="_blank" rel="noopener">10.1093/nar/gks1204</a></span>
+      <span class="perche" data-i18n="bib.p.mcgenus"></span></li>
+    <li><span class="aut">Serra MJ, Turner DH</span> (1995). <span class="tit">Predicting thermodynamic properties of RNA.</span>
+      <span class="riv">Meth Enzymol</span> 259:242–261.
+      <span class="perche" data-i18n="bib.p.turner"></span></li>
+  </ol>
+
+  <h2><span class="n">4</span><span data-i18n="bib.s4"></span></h2>
+  <p class="sez-int" data-i18n="bib.s4i"></p>
+  <ol>
+    <li><span class="aut">Penner RC, Waterman MS</span> (1993). <span class="tit">Spaces of RNA secondary structures.</span>
+      <span class="riv">Adv Math</span> 101(1):31–49.
+      <span class="doi"><a href="https://doi.org/10.1006/aima.1993.1039" target="_blank" rel="noopener">10.1006/aima.1993.1039</a></span></li>
+    <li><span class="aut">Andersen JE, Penner RC, Reidys CM, Waterman MS</span> (2013). <span class="tit">Topological classification and enumeration of RNA structures by genus.</span>
+      <span class="riv">J Math Biol</span> 67(5):1261–1278.
+      <span class="doi"><a href="https://doi.org/10.1007/s00285-012-0594-x" target="_blank" rel="noopener">10.1007/s00285-012-0594-x</a></span></li>
+    <li><span class="aut">Andersen JE, Chekhov LO, Penner RC, Reidys CM, Sułkowski P</span> (2013). <span class="tit">Topological recursion for chord diagrams, RNA complexes, and cells in moduli spaces.</span>
+      <span class="riv">Nucl Phys B</span> 866(3):414–443.
+      <span class="doi"><a href="https://doi.org/10.1016/j.nuclphysb.2012.09.012" target="_blank" rel="noopener">10.1016/j.nuclphysb.2012.09.012</a></span></li>
+    <li><span class="aut">Li TJX, Reidys CM</span> (2013). <span class="tit">The topological filtration of γ-structures.</span>
+      <span class="riv">Math Biosci</span> 241(1):24–33.
+      <span class="doi"><a href="https://doi.org/10.1016/j.mbs.2012.09.006" target="_blank" rel="noopener">10.1016/j.mbs.2012.09.006</a></span></li>
+    <li><span class="aut">Han HSW, Li TJX, Reidys CM</span> (2014). <span class="tit">Combinatorics of γ-structures.</span>
+      <span class="riv">J Comput Biol</span> 21(8):591–608.
+      <span class="doi"><a href="https://doi.org/10.1089/cmb.2013.0128" target="_blank" rel="noopener">10.1089/cmb.2013.0128</a></span></li>
+    <li><span class="aut">Burns J, Jonoska N, Saito M</span> (2015). <span class="tit">Genus ranges of chord diagrams.</span>
+      <span class="riv">J Knot Theory Ramifications</span> 24(4):1550022.</li>
+    <li><span class="aut">Penner RC</span> (2016). <span class="tit">Moduli spaces and macromolecules.</span>
+      <span class="riv">Bull Amer Math Soc</span> 53(2):217–268.</li>
+    <li><span class="aut">Huang FWD, Reidys CM</span> (2016). <span class="tit">Topological language for RNA.</span>
+      <span class="riv">Math Biosci</span> 282:109–120.
+      <span class="doi"><a href="https://doi.org/10.1016/j.mbs.2016.10.006" target="_blank" rel="noopener">10.1016/j.mbs.2016.10.006</a></span></li>
+    <li><span class="aut">Li TJX, Reidys CM</span> (2017). <span class="tit">Statistics of topological RNA structures.</span>
+      <span class="riv">J Math Biol</span> 74:1793–1821.
+      <span class="doi"><a href="https://doi.org/10.1007/s00285-016-1078-1" target="_blank" rel="noopener">10.1007/s00285-016-1078-1</a></span></li>
+    <li><span class="aut">Chapuy G</span> (2011). <span class="tit">A new combinatorial identity for unicellular maps, via a direct bijective approach.</span>
+      <span class="riv">Adv Appl Math</span> 47(4):874–893.
+      <span class="doi"><a href="https://doi.org/10.1016/j.aam.2011.04.004" target="_blank" rel="noopener">10.1016/j.aam.2011.04.004</a></span></li>
+  </ol>
+
+  <h2><span class="n">5</span><span data-i18n="bib.s5"></span></h2>
+  <p class="sez-int" data-i18n="bib.s5i"></p>
+  <ol>
+    <li class="chiave"><span class="aut">Zając S, Geary C, Andersen ES, Dabrowski-Tumanski P, Sulkowska JI, Sułkowski P</span> (2018).
+      <span class="tit">Genus trace reveals the topological complexity and domain structure of biomolecules.</span>
+      <span class="riv">Sci Rep</span> 8(1):17537.
+      <span class="doi"><a href="https://doi.org/10.1038/s41598-018-35557-3" target="_blank" rel="noopener">10.1038/s41598-018-35557-3</a></span>
+      <span class="perche" data-i18n="bib.p.zajac"></span></li>
+    <li class="chiave"><span class="aut">Rubach P, Zajac S, Jastrzebski B, Sulkowska JI, Sułkowski P</span> (2019).
+      <span class="tit">Genus for biomolecules.</span>
+      <span class="riv">Nucleic Acids Res</span> 48(D1):1129–1135.
+      <span class="doi"><a href="https://doi.org/10.1093/nar/gkz845" target="_blank" rel="noopener">10.1093/nar/gkz845</a></span>
+      <span class="perche" data-i18n="bib.p.rubach"></span></li>
+    <li><span class="aut">Cangiotti N</span> (2024). <span class="tit">Feynman diagrams beyond physics: from biology to economy.</span>
+      <span class="riv">Mathematics</span> 12(9):1295.
+      <span class="doi"><a href="https://doi.org/10.3390/math12091295" target="_blank" rel="noopener">10.3390/math12091295</a></span></li>
+    <li class="chiave"><span class="aut">Cangiotti N, Grasso S</span> (2025). <span class="tit">A genus comparison in the topological analysis of RNA structures.</span>
+      <span class="riv">Acta Biotheoretica</span> 73:11.
+      <span class="doi"><a href="https://doi.org/10.1007/s10441-025-09500-9" target="_blank" rel="noopener">10.1007/s10441-025-09500-9</a></span>
+      <span class="perche" data-i18n="bib.p.cg"></span></li>
+  </ol>
+
+  <h2><span class="n">6</span><span data-i18n="bib.s6"></span></h2>
+  <p class="sez-int" data-i18n="bib.s6i"></p>
+  <ol>
+    <li><span class="aut">Dam ET, Pleij K, Draper D</span> (1992). <span class="tit">Structural and functional aspects of RNA pseudoknots.</span>
+      <span class="riv">Biochemistry</span> 31(47):11665–11676.
+      <span class="doi"><a href="https://doi.org/10.1021/bi00162a001" target="_blank" rel="noopener">10.1021/bi00162a001</a></span></li>
+    <li><span class="aut">Antczak M, Popenda M, Zok T, Zurkowski M, Adamiak RW, Szachniuk M</span> (2017).
+      <span class="tit">New algorithms to represent complex pseudoknotted RNA structures in dot-bracket notation.</span>
+      <span class="riv">Bioinformatics</span> 34(8):1304–1312.
+      <span class="doi"><a href="https://doi.org/10.1093/bioinformatics/btx783" target="_blank" rel="noopener">10.1093/bioinformatics/btx783</a></span></li>
+    <li><span class="aut">Quadrini M, Tesei L, Merelli E</span> (2019). <span class="tit">An algebraic language for RNA pseudoknots comparison.</span>
+      <span class="riv">BMC Bioinform</span> 20(S4):161.
+      <span class="doi"><a href="https://doi.org/10.1186/s12859-019-2689-5" target="_blank" rel="noopener">10.1186/s12859-019-2689-5</a></span></li>
+    <li><span class="aut">Xu X, Chen S-J</span> (2020). <span class="tit">Topological constraints of RNA pseudoknotted and loop-kissing motifs.</span>
+      <span class="riv">Nucleic Acids Res</span> 48(12):6503–6512.
+      <span class="doi"><a href="https://doi.org/10.1093/nar/gkaa463" target="_blank" rel="noopener">10.1093/nar/gkaa463</a></span></li>
+    <li><span class="aut">Scalvini B, Sheikhhassani V, Woodard J, et al.</span> (2020). <span class="tit">Topology of folded molecular chains: from single biomolecules to engineered origami.</span>
+      <span class="riv">Trends Chem</span> 2:609–622.
+      <span class="doi"><a href="https://doi.org/10.1016/j.trechm.2020.04.009" target="_blank" rel="noopener">10.1016/j.trechm.2020.04.009</a></span></li>
+    <li><span class="aut">Luwanski K, Hlushchenko V, Popenda M, et al.</span> (2022). <span class="tit">RNAspider: a webserver to analyze entanglements in RNA 3D structures.</span>
+      <span class="riv">Nucleic Acids Res</span> 50(W1):663–669.
+      <span class="doi"><a href="https://doi.org/10.1093/nar/gkac218" target="_blank" rel="noopener">10.1093/nar/gkac218</a></span></li>
+    <li><span class="aut">Berman HM, Westbrook J, Feng Z, et al.</span> (2000). <span class="tit">The Protein Data Bank.</span>
+      <span class="riv">Nucleic Acids Res</span> 28(1):235–242.
+      <span class="doi"><a href="https://doi.org/10.1093/nar/28.1.235" target="_blank" rel="noopener">10.1093/nar/28.1.235</a></span></li>
+    <li><span class="aut">RNAcentral Consortium</span> (2020). <span class="tit">RNAcentral 2021: secondary structure integration, improved sequence search and new member databases.</span>
+      <span class="riv">Nucleic Acids Res</span> 49(D1):212–220.
+      <span class="doi"><a href="https://doi.org/10.1093/nar/gkaa921" target="_blank" rel="noopener">10.1093/nar/gkaa921</a></span></li>
+  </ol>
+</div></main>
+
+<footer><div class="wrap">
+  <a href="./index.html" data-i18n="nav.home"></a> &nbsp;·&nbsp; <a href="./app.html" data-i18n="nav.software"></a>
+</div></footer>
+<script type="module">
+import { init } from "./js/i18n.js";
+init();
+</script>
+</body>
+</html>

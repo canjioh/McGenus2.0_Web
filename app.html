@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>McGenus Web — Release Beta 2026</title>
+<meta name="description" content="Genus, genus trace, fingerprint matrix e diagrammi di strutture RNA, direttamente nel browser."/>
+<style>
+  :root{
+    --bg:#f7f7f4; --panel:#fff; --ink:#1b1d1e; --muted:#6b7076;
+    --line:#dcdcd4; --accent:#2f6fb2; --accent2:#c8582a; --ok:#3f9a5c;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --mcg-backbone:#7b8086; --mcg-base:#3a3f45; --mcg-label:#5a6067;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14171a; --panel:#1b1f23; --ink:#e8e6e1; --muted:#98a0a8;
+      --line:#2c3238; --accent:#6ea8e0; --accent2:#e08a5c;
+      --mcg-backbone:#7d858d; --mcg-base:#c3c8cd; --mcg-label:#98a0a8; }
+  }
+  *{box-sizing:border-box}
+  html,body{max-width:100%; overflow-x:hidden}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+  svg,canvas{max-width:100%}
+  code{overflow-wrap:anywhere}
+  header{border-bottom:1px solid var(--line); padding:18px 22px; background:var(--panel);
+    display:flex; align-items:baseline; gap:14px; flex-wrap:wrap}
+  header h1{font-size:17px; margin:0; font-weight:640}
+  header .sub{color:var(--muted); font-size:12.5px}
+  header .cite{margin-left:auto; color:var(--muted); font-size:12px}
+  header a{color:var(--accent); text-decoration:none}
+  main{max-width:1240px; margin:0 auto; padding:22px; display:grid;
+    grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:22px; align-items:start}
+  main>section{min-width:0}
+  @media (max-width:960px){ main{grid-template-columns:minmax(0,1fr)} }
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:9px;
+    padding:16px; margin-bottom:20px}
+  .card h2{font-size:12px; text-transform:uppercase; letter-spacing:.09em;
+    color:var(--muted); margin:0 0 12px; font-weight:650}
+  label{display:block; font-size:12.5px; color:var(--muted); margin:11px 0 4px}
+  textarea,input,select{width:100%; background:var(--bg); color:var(--ink);
+    border:1px solid var(--line); border-radius:6px; padding:8px 9px;
+    font-family:var(--mono); font-size:13px}
+  textarea{min-height:118px; resize:vertical; letter-spacing:.06em}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  button{font:inherit; font-size:13.5px; font-weight:560; cursor:pointer;
+    background:var(--accent); color:#fff; border:0; border-radius:6px;
+    padding:10px 14px; width:100%; margin-top:12px}
+  button:disabled{opacity:.55; cursor:progress}
+  button.ghost{background:transparent; color:var(--accent); border:1px solid var(--line)}
+  button.danger{background:var(--accent2)}
+  .dl{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+  .dl a{font-size:12px; color:var(--accent); text-decoration:none; cursor:pointer;
+    border:1px solid var(--line); padding:5px 10px; border-radius:6px}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(94px,1fr)); gap:10px}
+  .stat{border:1px solid var(--line); border-radius:7px; padding:10px 11px; background:var(--bg)}
+  .stat .k{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+  .stat .v{font-size:21px; font-family:var(--mono); margin-top:3px}
+  .stat .v.big{color:var(--accent)}
+  .dbn{font-family:var(--mono); font-size:12.5px; white-space:pre-wrap;
+    word-break:break-all; background:var(--bg); border:1px solid var(--line);
+    border-radius:6px; padding:10px; line-height:1.5}
+  .tabs{display:flex; gap:2px; border-bottom:1px solid var(--line);
+    margin-bottom:14px; flex-wrap:wrap}
+  .tab{padding:8px 13px; font-size:13px; cursor:pointer; color:var(--muted);
+    border-bottom:2px solid transparent; margin-bottom:-1px}
+  .tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--accent); font-weight:560}
+  .diagram{background:var(--bg); border:1px solid var(--line); border-radius:7px;
+    padding:12px; overflow-x:hidden}
+  .diagram svg{display:block; width:100%; height:auto}
+  .caption{font-size:12px; color:var(--muted); margin-top:9px}
+  table.rank{width:100%; border-collapse:collapse; font-size:13px}
+  table.rank th{font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--muted); text-align:left; font-weight:600; padding:6px 8px;
+    border-bottom:1px solid var(--line)}
+  table.rank td{padding:6px 8px; border-bottom:1px solid var(--line); font-family:var(--mono)}
+  table.rank tr{cursor:pointer}
+  table.rank tr[aria-selected="true"] td{background:color-mix(in srgb,var(--accent) 13%,transparent)}
+  .msg{padding:11px 13px; border-radius:7px; font-size:13.5px; margin-bottom:14px}
+  .msg.err{background:color-mix(in srgb,var(--accent2) 14%,transparent);
+    border:1px solid color-mix(in srgb,var(--accent2) 40%,transparent)}
+  .msg.info{background:color-mix(in srgb,var(--accent) 11%,transparent);
+    border:1px solid color-mix(in srgb,var(--accent) 32%,transparent)}
+  .hidden{display:none !important}
+  .note{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.45}
+  .loaded{margin-top:11px; padding:9px 11px; border-radius:6px; font-size:12.5px;
+    background:color-mix(in srgb,var(--ok) 12%,transparent);
+    border:1px solid color-mix(in srgb,var(--ok) 34%,transparent)}
+  .loaded b{font-family:var(--mono)}
+  .loaded .sub{color:var(--muted); font-size:11.5px; margin-top:3px}
+  #prog{margin-top:12px}
+  .prog-bar{height:5px; background:var(--line); border-radius:99px; overflow:hidden}
+  #progFill{height:100%; width:0; background:var(--accent); transition:width .25s linear}
+  .prog-txt{display:flex; justify-content:space-between; margin-top:6px;
+    font-size:11.5px; color:var(--muted); font-family:var(--mono)}
+  .spin{display:inline-block;width:13px;height:13px;border:2px solid #fff6;
+    border-top-color:#fff;border-radius:50%;animation:r .7s linear infinite;
+    vertical-align:-2px;margin-right:7px}
+  @keyframes r{to{transform:rotate(360deg)}}
+  #drop{position:relative}
+  #dropHint{position:absolute; inset:0; display:none; align-items:center;
+    justify-content:center; border:2px dashed var(--accent); border-radius:6px;
+    background:color-mix(in srgb,var(--accent) 12%,var(--panel));
+    font-size:13px; color:var(--accent); font-weight:560; pointer-events:none}
+  #drop.over #dropHint{display:flex}
+  .tp-top{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:14px}
+  .tp-val{font-family:var(--mono); font-size:40px; line-height:1; color:var(--accent);
+    min-width:56px; text-align:center}
+  .tp-meta{font-size:13px}
+  .tp-meta .sub{color:var(--muted); font-size:11.5px; margin-top:3px}
+  .tp-meta b{font-family:var(--mono)}
+  input.rng{padding:0; background:transparent; border:0; accent-color:var(--accent)}
+  #fpWrap{position:relative}
+  .lang{font-size:12.5px; font-weight:600; cursor:pointer; background:transparent;
+    color:var(--accent); border:1px solid var(--line); border-radius:99px;
+    padding:5px 13px; font-family:inherit; margin-left:auto}
+  .lang:hover{border-color:var(--accent)}
+  #fpTip{position:absolute; pointer-events:none; background:var(--panel);
+    border:1px solid var(--line); border-radius:5px; padding:4px 8px;
+    font:12px var(--mono); display:none; white-space:nowrap; z-index:5}
+</style>
+</head>
+<body>
+<header>
+  <a href="./index.html" style="text-decoration:none;color:inherit"><h1>McGenus Web
+    <span style="font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--accent2);
+      border:1px solid currentColor;border-radius:99px;padding:1px 7px;vertical-align:2px">BETA 2026</span></h1></a>
+  <span class="sub" data-i18n="hd.tagApp"></span>
+  <span class="cite" data-i18n="hd.attrApp"></span>
+  <a href="./bibliografia.html" style="font-size:12px" data-i18n="nav.biblio"></a>
+  <button class="lang" id="btnLingua" type="button">English</button>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <h2 data-i18n="app.h.input"></h2>
+      <div id="drop">
+        <textarea id="seq" spellcheck="false" data-i18n-attr="placeholder:app.ph.seq"></textarea>
+        <div id="dropHint" data-i18n="app.drop"></div>
+      </div>
+      <div class="dl">
+        <a id="fileBtn" data-i18n="app.btn.file"></a>
+        <a id="exStruct" data-i18n="app.btn.exStruct"></a>
+        <a id="exSeq" data-i18n="app.btn.exSeq"></a>
+        <input type="file" id="fileIn" class="hidden"
+               accept=".txt,.fa,.fasta,.fna,.seq,.ct,.bpseq,.dbn,.db,.out"/>
+      </div>
+      <div id="loaded" class="loaded hidden"></div>
+
+      <button id="runStruct" class="hidden" data-i18n="app.btn.runStruct"></button>
+
+      <div id="foldBox" class="hidden">
+        <h2 style="margin-top:20px" data-i18n="app.h.fold"></h2>
+        <div class="row">
+          <div><label for="genpen" data-i18n="app.lb.genpen"></label>
+            <input id="genpen" type="number" step="0.1" value="1.5"/></div>
+          <div><label for="maxgenus" data-i18n="app.lb.maxgenus"></label>
+            <input id="maxgenus" type="number" step="1" min="0" value="5"/></div>
+        </div>
+        <div class="row">
+          <div><label for="nsub" data-i18n="app.lb.nsub"></label>
+            <input id="nsub" type="number" step="1" min="1" max="20" value="10"/></div>
+          <div><label for="sph" data-i18n="app.lb.sph"></label>
+            <select id="sph">
+              <option value="1000" selected data-i18n="app.opt.sph1000"></option>
+              <option value="3000" data-i18n="app.opt.sph3000"></option>
+            </select></div>
+        </div>
+        <button id="runFold" class="ghost" data-i18n="app.btn.runFold"></button>
+        <p class="note" id="foldNota"></p>
+      </div>
+
+      <button id="abort" class="danger hidden" data-i18n="app.btn.abort"></button>
+      <div id="prog" class="hidden">
+        <div class="prog-bar"><div id="progFill"></div></div>
+        <div class="prog-txt"><span id="progPhase">…</span><span id="progTime">0,0 s</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="app.h.come"></h2>
+      <p class="note" style="margin-top:0" data-i18n="app.come1"></p>
+      <p class="note" data-i18n="app.come2"></p>
+    </div>
+  </section>
+
+  <section>
+    <div id="msg" class="hidden"></div>
+    <div id="results" class="hidden">
+      <div class="card">
+        <h2 data-i18n="app.h.ris"></h2>
+        <div class="stats" id="stats"></div>
+        <label style="margin-top:16px" data-i18n="app.lb.dbn"></label>
+        <div class="dbn" id="dbn"></div>
+        <div class="dl">
+          <a id="dlDbn" data-i18n="app.dl.dbn"></a><a id="dlBpseq">.bpseq</a>
+          <a id="dlCt">.ct</a><a id="dlTrace" data-i18n="app.dl.trace"></a>
+          <a id="dlFp" data-i18n="app.dl.fp"></a>
+        </div>
+      </div>
+
+      <div class="card hidden" id="rankCard">
+        <h2 data-i18n="app.h.rank"></h2>
+        <table class="rank"><thead><tr>
+          <th data-i18n="app.th.rank"></th><th data-i18n="app.th.F"></th><th data-i18n="app.th.genus"></th><th data-i18n="app.th.pairs"></th>
+        </tr></thead><tbody id="rankBody"></tbody></table>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="app.h.dig"></h2>
+        <div class="tabs" id="digTabs" role="tablist">
+          <div class="tab" role="tab" data-k="arc" aria-selected="true" data-i18n="app.tab.arc"></div>
+          <div class="tab" role="tab" data-k="disk" aria-selected="false" data-i18n="app.tab.disk"></div>
+          <div class="tab" role="tab" data-k="classical" aria-selected="false" data-i18n="app.tab.classical"></div>
+          <div class="tab" role="tab" data-k="double_line" aria-selected="false" data-i18n="app.tab.double_line"></div>
+        </div>
+        <div class="diagram" id="digBox"></div>
+        <p class="caption" id="digCap"></p>
+        <div class="dl"><a id="dlSvg" data-i18n="app.dl.svg"></a></div>
+      </div>
+
+      <div class="card">
+        <h2><span data-i18n="app.h.tp"></span>&nbsp;<span style="text-transform:none;letter-spacing:0">g(i, j)</span></h2>
+        <div class="tp-top">
+          <div class="tp-val"><span id="tpG">0</span></div>
+          <div class="tp-meta">
+            <div data-i18n="app.tp.desc"></div>
+            <div class="sub"><span id="tpLen">0</span> <span data-i18n="app.res"></span> · <span id="tpNp">0</span> <span data-i18n="app.pairsIn"></span></div>
+          </div>
+          <div class="dl" style="margin-left:auto;margin-top:0">
+            <a id="tpAll" data-i18n="app.tp.all"></a>
+          </div>
+        </div>
+        <div id="tpStrip"></div>
+        <label for="tpi" data-i18n="app.lb.tpi"></label><input type="range" id="tpi" class="rng" min="1" value="1"/>
+        <label for="tpj" data-i18n="app.lb.tpj"></label><input type="range" id="tpj" class="rng" min="1" value="1"/>
+        <p class="caption" data-i18n="app.tp.cap"></p>
+      </div>
+
+      <div class="card">
+        <h2><span data-i18n="app.h.trace"></span>&nbsp;<span style="text-transform:none;letter-spacing:0">g(i)</span></h2>
+        <div class="diagram"><div id="traceBox"></div></div>
+        <p class="caption" id="traceCap"></p>
+      </div>
+
+      <div class="card">
+        <h2><span data-i18n="app.h.fp"></span>&nbsp;<span style="text-transform:none;letter-spacing:0">G = (g<sub>ij</sub>)</span></h2>
+        <div class="diagram" id="fpWrap">
+          <canvas id="fpCanvas" style="image-rendering:pixelated"></canvas>
+          <div id="fpTip"></div>
+        </div>
+        <p class="caption" id="fpCap"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="./js/app.js?v=09f3cb8a"></script>
+</body>
+</html>

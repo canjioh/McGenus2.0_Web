@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8"/>
+<title>McGenus-JS — verifica del motore topologico</title>
+<body style="font:14px ui-monospace,monospace;padding:20px;background:#111;color:#ddd">
+<pre id="out">esecuzione…</pre>
+<script type="module">
+import { genusOfArcs, genusTrace, fingerprintMatrix, twoPointGenus } from "./js/genus.js";
+
+const righe = [];
+let ok = 0, ko = 0;
+function check(nome, atteso, ottenuto) {
+  const uguale = JSON.stringify(atteso) === JSON.stringify(ottenuto);
+  righe.push(`${uguale ? "  OK  " : " FALLITO "} ${nome.padEnd(46)} atteso=${JSON.stringify(atteso)} ottenuto=${JSON.stringify(ottenuto)}`);
+  uguale ? ok++ : ko++;
+}
+
+// --- casi teorici (stessi del test Python) ---
+check("annidata -> 0", 0, genusOfArcs([[0,7],[1,6],[2,5]], 8));
+check("ABAB (pseudonodo) -> 1", 1, genusOfArcs([[0,4],[2,6]], 8));
+check("ABCABC -> 1", 1, genusOfArcs([[0,3],[1,4],[2,5]], 6));
+check("due pseudonodi -> 2", 2, genusOfArcs([[0,4],[2,6],[8,12],[10,14]], 16));
+
+// --- struttura output_0 del McGenus C++ (32 nt, genus 1) ---
+const P = [[0,15],[1,14],[2,13],[3,12],[4,11],
+           [5,26],[6,25],[7,24],[8,23],[9,22],
+           [16,31],[17,30],[18,29],[19,28],[20,27]];
+check("output_0 (C++) -> genus 1", 1, genusOfArcs(P, 32));
+
+// indipendenza dall'ordine
+const vals = new Set();
+for (let k = 0; k < 50; k++) {
+  const q = P.slice();
+  for (let i = q.length - 1; i > 0; i--) { const j = (Math.random()*(i+1))|0; [q[i],q[j]]=[q[j],q[i]]; }
+  vals.add(genusOfArcs(q, 32));
+}
+check("invariante rispetto all'ordine", [1], [...vals]);
+
+// --- genus trace: valori esatti dal Python ---
+const traceAtteso = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1];
+check("genus trace (32 nt)", traceAtteso, genusTrace(P, 32));
+
+// --- fingerprint: coerenza con trace e col genus totale ---
+const G = fingerprintMatrix(P, 32);
+check("fingerprint g[0][31] = genus totale", 1, G[0][31]);
+check("fingerprint g[0][15] (1o dominio)", 0, G[0][15]);
+check("fingerprint g[16][31] (2o dominio)", 0, G[16][31]);
+check("diagonale nulla", true, [...Array(32).keys()].every(i => G[i][i] === 0));
+check("g(0,j) coincide con la trace", true,
+      [...Array(32).keys()].every(j => G[0][j] === traceAtteso[j]));
+
+// --- genus a due punti ---
+check("g(0,31) due punti", 1, twoPointGenus(P, 32, 0, 31));
+check("g(0,15) due punti", 0, twoPointGenus(P, 32, 0, 15));
+check("g(5,26) due punti", 0, twoPointGenus(P, 32, 5, 26));
+
+// --- prestazioni su una struttura realistica ---
+const t0 = performance.now();
+const grande = [];
+for (let k = 0; k < 39; k++) grande.push([k*2, 197 - k*2]);
+fingerprintMatrix(grande, 99);
+righe.push(`\nfingerprint 99x99 in ${(performance.now()-t0).toFixed(1)} ms`);
+
+righe.unshift(`${ok} superati, ${ko} falliti\n`);
+document.getElementById("out").textContent = righe.join("\n");
+</script>
+</body>

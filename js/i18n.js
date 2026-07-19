@@ -1,0 +1,318 @@
+/*
+ * Bilingue italiano / inglese.
+ *
+ * Una sola copia delle pagine: i testi traducibili portano l'attributo
+ * data-i18n="chiave" e vengono sostituiti a runtime. Duplicare i file HTML
+ * avrebbe garantito che le due versioni divergessero.
+ *
+ * Uso nell'HTML:   <h1 data-i18n="titolo">Testo italiano</h1>
+ *   attributi:     data-i18n-attr="placeholder:chiave"
+ * Uso in JS:       t("chiave")  oppure  t("chiave", {n: 5})
+ */
+
+const DIZ = {
+  it: {
+    // --- comune ---
+    "lingua.altra": "English",
+    "nav.home": "← McGenus Web",
+    "nav.software": "Apri il software",
+    "nav.biblio": "Bibliografia",
+
+    // --- intestazione ---
+    "hd.tag": "Analisi topologica di strutture RNA: genus, genus trace, fingerprint matrix e diagrammi.",
+    "hd.tagApp": "genus, genus trace, fingerprint matrix e diagrammi — nel browser",
+    "hd.attr": 'Sviluppato originariamente in C++ da <a href="https://doi.org/10.1093/nar/gks1204" target="_blank" rel="noopener">M. Bon, C. Micheletti e H. Orland (2012)</a>, sulla base della teoria dei modelli a matrici di Orland e Zee; aggiornato e adattato per l\'analisi topologica comparata da <a href="https://doi.org/10.1007/s10441-025-09500-9" target="_blank" rel="noopener">N. Cangiotti e S. Grasso (2025)</a>. Questa versione web è una traduzione in Python del codice originale, con l\'aggiunta di genus trace e fingerprint matrix.',
+    "hd.attrApp": 'Sviluppato originariamente in C++ da <a href="https://doi.org/10.1093/nar/gks1204" target="_blank" rel="noopener">Bon, Micheletti e Orland (2012)</a>; aggiornato e adattato da <a href="https://doi.org/10.1007/s10441-025-09500-9" target="_blank" rel="noopener">Cangiotti e Grasso (2025)</a>.',
+
+    // --- pagina iniziale ---
+    "home.capDisk": "Lo stesso pseudonodo come diagramma a disco: le corde che si intersecano non possono essere districate sul piano.",
+    "home.h2": "Che cosa misura il genus",
+    "home.intro": "Una struttura RNA si rappresenta come diagramma ad archi. Se gli archi non si incrociano la struttura è annidata e si disegna sul piano: <b>genus 0</b>. Ogni configurazione che non si può districare richiede un manico in più sulla superficie che la ospita: gli pseudonodi alzano il genus. Il valore si ricava dalla caratteristica di Eulero del grafo a nastro associato.",
+    "home.porta1.h": "Apri il software",
+    "home.porta1.p": "Carica una struttura (<span class=\"m\">ct</span>, <span class=\"m\">bpseq</span>, dot-bracket) e ottieni genus, genus trace, fingerprint matrix e i quattro diagrammi — subito, senza attese. Oppure parti da una sequenza e lascia che sia il Monte Carlo a predire la struttura.",
+    "home.porta1.v": "Vai al software →",
+    "home.porta2.h": "Bibliografia",
+    "home.porta2.p": "I lavori su cui poggia il metodo, dai diagrammi planari di ’t Hooft ai modelli a matrici per l'RNA di Orland e Zee, fino a McGenus, alla genus trace e all'analisi comparata del 2025.",
+    "home.porta2.v": "Vai alla bibliografia →",
+    "home.cosa": "Che cosa calcola",
+    "home.c1.h": "Genus <span class=\"fx\">g</span>",
+    "home.c1.p": "Complessità topologica complessiva: quanti manici servono alla superficie perché il diagramma vi si immerga senza incroci.",
+    "home.c2.h": "Genus trace <span class=\"fx\">g(i)</span>",
+    "home.c2.p": "Genus dei primi <span class=\"fx\">i</span> residui. Rivela i domini lungo la catena: dove sale, lì si chiude uno pseudonodo.",
+    "home.c3.h": "Fingerprint <span class=\"fx\">g<sub>ij</sub></span>",
+    "home.c3.p": "Genus di ogni sotto-catena fra <span class=\"fx\">i</span> e <span class=\"fx\">j</span>. La mappa completa della topologia interna.",
+    "home.c4.h": "Diagrammi",
+    "home.c4.p": "Ad archi, a disco, classico e a doppia linea — le rappresentazioni usate nel paper, esportabili in SVG.",
+    "home.foot": "Traduzione Python e versione web del McGenus originale.",
+    "home.foot.test": "verifica del motore",
+    "home.capArc": "Diagramma ad archi di una struttura con pseudonodo ({n} nt, <b>genus {g}</b>). Gli archi blu non si incrociano fra loro; quelli arancioni li attraversano — ed è quell'intreccio a rendere impossibile disegnare la struttura sul piano.",
+
+    // --- applicazione: pannello sinistro ---
+    "app.h.input": "Struttura o sequenza",
+    "app.ph.seq": "Incolla una sequenza RNA (A, C, G, U)\noppure trascina qui un file .ct / .bpseq / dot-bracket / FASTA.\n\nCon una struttura l'analisi è immediata.\nCon la sola sequenza serve la predizione (più lenta).",
+    "app.drop": "rilascia il file per importarlo",
+    "app.btn.file": "importa file…",
+    "app.btn.exStruct": "esempio: struttura",
+    "app.btn.exSeq": "esempio: sequenza",
+    "app.btn.runStruct": "Analizza la struttura",
+    "app.h.fold": "Predizione della struttura",
+    "app.lb.genpen": "penalità genus (µ)",
+    "app.lb.maxgenus": "genus massimo",
+    "app.lb.nsub": "n. subottimali",
+    "app.lb.sph": "passi MC / elica",
+    "app.opt.sph1000": "1000 (consigliato)",
+    "app.opt.sph3000": "3000 (come l'originale)",
+    "app.btn.runFold": "Predici la struttura",
+    "app.btn.abort": "Interrompi",
+    "app.h.come": "Come funziona",
+    "app.come1": "<b>Genus, trace, fingerprint e diagrammi</b> girano interamente qui nel browser, in JavaScript: sono immediati e non richiedono alcun server.",
+    "app.come2": "<b>La predizione della struttura</b> è un'altra cosa: usa il vero codice Python di McGenus, eseguito nel browser tramite Pyodide (~15 MB scaricati alla prima predizione, poi in cache). Per questo è limitata a sequenze brevi.",
+
+    // --- applicazione: risultati ---
+    "app.h.ris": "Risultato",
+    "app.lb.dbn": "notazione dot-bracket",
+    "app.h.rank": "Strutture subottimali",
+    "app.th.rank": "rank", "app.th.F": "F (kcal/mol)",
+    "app.th.genus": "genus", "app.th.pairs": "coppie",
+    "app.h.dig": "Diagrammi",
+    "app.tab.arc": "ad archi", "app.tab.disk": "a disco",
+    "app.tab.classical": "classico", "app.tab.double_line": "doppia linea",
+    "app.h.tp": "Genus a due punti",
+    "app.tp.desc": "genus della sotto-catena fra <b id=\"tpI\">1</b> e <b id=\"tpJ\">1</b>",
+    "app.tp.all": "tutta la catena",
+    "app.lb.tpi": "estremo sinistro i", "app.lb.tpj": "estremo destro j",
+    "app.tp.cap": "Spostando i cursori si legge il genus di un tratto qualunque della catena, cioè l'elemento (i, j) della fingerprint matrix. Con i = 1 si ritrova la genus trace.",
+    "app.h.trace": "Genus trace",
+    "app.h.fp": "Fingerprint matrix",
+    "app.st.genus": "genus", "app.st.len": "lunghezza",
+    "app.st.F": "F kcal/mol", "app.st.pairs": "coppie", "app.st.hel": "helipoint",
+    "app.dl.dbn": "dot-bracket", "app.dl.trace": "trace (CSV)",
+    "app.dl.fp": "fingerprint (CSV)", "app.dl.svg": "scarica SVG",
+    "app.res": "residui", "app.pairsIn": "coppie interne",
+
+    // --- applicazione: messaggi dinamici ---
+    "msg.noSeq": "Nessuna sequenza riconosciuta.",
+    "msg.multi": "Il file contiene {n} record: viene usato il primo (<b>{nome}</b>). Per gli altri, caricali separatamente.",
+    "msg.conStruct": "contiene già una struttura ({n} coppie): l'analisi è immediata.",
+    "msg.soloSeq": "solo sequenza: serve la predizione.",
+    "msg.troppoLunga": "<b>{n} nt: troppo lunga per il browser.</b> Oltre {max} nt la predizione richiederebbe troppo tempo. Scarica il pacchetto Python ed eseguilo in locale; l'analisi topologica qui resta disponibile se carichi una struttura già determinata.",
+    "msg.stima": "{n} nt. La prima predizione scarica ~15 MB (Pyodide), poi resta in cache. Stima indicativa: {t}.",
+    "msg.stima.veloce": "pochi secondi",
+    "msg.stima.medio": "circa un minuto",
+    "msg.stima.lento": "vari minuti",
+    "msg.daStruttura": "Topologia della <b>struttura importata</b>: nessuna predizione eseguita. È il caso utile per confrontare dati sperimentali con le predizioni.",
+    "msg.interrotta": "Predizione interrotta dopo {t}.",
+    "msg.avvisi": "<b>Avvisi sulla sequenza</b>",
+    "fase.eliche": "generazione delle eliche…",
+    "fase.compatibilita": "matrice di compatibilità…",
+    "fase.montecarlo": "Monte Carlo",
+    "fase.fingerprint": "fingerprint matrix…",
+    "fase.avvio": "avvio…",
+    "prog.inCorso": "predizione in corso…",
+
+    // --- didascalie dei diagrammi ---
+    "dia.arc": "Diagramma ad archi (stretching): la spina dorsale è una retta e ogni coppia di basi un arco. Gli archi che si incrociano sono pseudonodi e contribuiscono al genus.",
+    "dia.disk": "Diagramma a disco: le basi giacciono sul cerchio e le coppie sono corde. Il genus è il numero minimo di manici della superficie su cui il diagramma si immerge senza incroci.",
+    "dia.classical": "Diagramma classico: layout rilassato che riproduce il consueto disegno con steli e anse; i contatti incrociati restano visibili.",
+    "dia.double_line": "Notazione a doppia linea (fatgraph): ogni filamento è sdoppiato in un nastro. Contando vertici, spigoli e facce si ottiene χ = V − E + F = 2 − 2g − p.",
+    "cap.trace": "Genus della sotto-catena fra il primo e l'i-esimo residuo.",
+    "cap.traceEns": "Genus della sotto-catena fra il primo e l'i-esimo residuo. Come nella Fig. 6 del paper la trace è un <b>ensemble statistico</b>: banda min–max sulle subottimali, tratteggio = media, arancione = moda, linea spessa = struttura scelta.",
+    "cap.fp": "Genus della sotto-catena fra il residuo i (riga) e j (colonna). Valore massimo: {g}. Passa il mouse per leggere g(i,j).",
+
+    // --- bibliografia ---
+    "bib.tit": "Bibliografia",
+    "bib.tag": "I riferimenti teorici e computazionali su cui poggia il metodo, nell'ordine in cui il filone si è sviluppato.",
+    "bib.nota": 'Selezione tratta dalla bibliografia di <a href="https://doi.org/10.1007/s10441-025-09500-9" target="_blank" rel="noopener">Cangiotti &amp; Grasso (2025)</a>, limitata alla linea teorica e computazionale che porta a McGenus e alle sue estensioni topologiche. I lavori evidenziati sono quelli direttamente implementati in questo software.',
+    "bib.s1": "Diagrammi planari e modelli a matrici",
+    "bib.s1i": "L'origine del metodo è in fisica teorica: l'idea che un diagramma si possa classificare per genus nasce dall'espansione 1/N delle teorie di gauge.",
+    "bib.s2": "Dai modelli a matrici al ripiegamento dell'RNA",
+    "bib.s2i": "Orland e Zee trasferiscono l'espansione in 1/N all'RNA: il genus diventa il parametro che ordina gli pseudonodi per complessità.",
+    "bib.s3": "Classificazione topologica e algoritmi di predizione",
+    "bib.s3i": "La teoria diventa software: dalla classificazione delle strutture agli algoritmi che le predicono, fino a McGenus.",
+    "bib.s4": "Combinatoria e teoria topologica dell'RNA",
+    "bib.s4i": "Il versante matematico: spazi di strutture, filtrazioni per genus, ricorsione topologica sui diagrammi di corde.",
+    "bib.s5": "Genus trace, fingerprint e analisi comparata",
+    "bib.s5i": "Le generalizzazioni del genus a funzione di posizione lungo la catena, e il confronto sistematico fra predizione e dato sperimentale.",
+    "bib.s6": "Pseudonodi, contesto strutturale e strumenti",
+    "bib.s6i": "Il contorno biologico e gli strumenti affini per pseudonodi e rappresentazione delle strutture.",
+    "bib.p.orland": "Il lavoro fondativo: la funzione di partizione dell'RNA come integrale di matrici.",
+    "bib.p.mcgenus": "Il software originale in C++: parallel tempering sugli helipoint con penalità di genus. È il codice tradotto in questa versione.",
+    "bib.p.turner": "Le regole energetiche di Turner usate dal modello.",
+    "bib.p.zajac": "Introduce la genus trace e la fingerprint matrix, entrambe implementate qui.",
+    "bib.p.rubach": "Il database di genus sperimentali usato come riferimento nel confronto del 2025.",
+    "bib.p.cg": "Confronta le predizioni di McGenus con i genus sperimentali su 1147 sequenze; è il lavoro all'origine di questa versione.",
+  },
+
+  en: {
+    "lingua.altra": "Italiano",
+    "nav.home": "← McGenus Web",
+    "nav.software": "Open the software",
+    "nav.biblio": "References",
+
+    "hd.tag": "Topological analysis of RNA structures: genus, genus trace, fingerprint matrix and diagrams.",
+    "hd.tagApp": "genus, genus trace, fingerprint matrix and diagrams — in your browser",
+    "hd.attr": 'Originally developed in C++ by <a href="https://doi.org/10.1093/nar/gks1204" target="_blank" rel="noopener">M. Bon, C. Micheletti and H. Orland (2012)</a>, building on the matrix-model theory of Orland and Zee; updated and adapted for comparative topological analysis by <a href="https://doi.org/10.1007/s10441-025-09500-9" target="_blank" rel="noopener">N. Cangiotti and S. Grasso (2025)</a>. This web version is a Python translation of the original code, extended with genus trace and fingerprint matrix.',
+    "hd.attrApp": 'Originally developed in C++ by <a href="https://doi.org/10.1093/nar/gks1204" target="_blank" rel="noopener">Bon, Micheletti and Orland (2012)</a>; updated and adapted by <a href="https://doi.org/10.1007/s10441-025-09500-9" target="_blank" rel="noopener">Cangiotti and Grasso (2025)</a>.',
+
+    "home.capDisk": "The same pseudoknot as a disk diagram: chords that intersect cannot be disentangled in the plane.",
+    "home.h2": "What the genus measures",
+    "home.intro": "An RNA structure is represented as an arc diagram. If no arcs cross, the structure is nested and can be drawn in the plane: <b>genus 0</b>. Any configuration that cannot be disentangled requires one more handle on the surface hosting it: pseudoknots raise the genus. The value follows from the Euler characteristic of the associated ribbon graph.",
+    "home.porta1.h": "Open the software",
+    "home.porta1.p": "Load a structure (<span class=\"m\">ct</span>, <span class=\"m\">bpseq</span>, dot-bracket) and get genus, genus trace, fingerprint matrix and the four diagrams — instantly, no waiting. Or start from a sequence and let the Monte Carlo predict the structure.",
+    "home.porta1.v": "Go to the software →",
+    "home.porta2.h": "References",
+    "home.porta2.p": "The work the method rests on, from ’t Hooft's planar diagrams to the matrix models for RNA of Orland and Zee, through McGenus, the genus trace and the 2025 comparative analysis.",
+    "home.porta2.v": "Go to the references →",
+    "home.cosa": "What it computes",
+    "home.c1.h": "Genus <span class=\"fx\">g</span>",
+    "home.c1.p": "Overall topological complexity: how many handles the surface needs for the diagram to embed without crossings.",
+    "home.c2.h": "Genus trace <span class=\"fx\">g(i)</span>",
+    "home.c2.p": "Genus of the first <span class=\"fx\">i</span> residues. It reveals domains along the chain: where it rises, a pseudoknot closes.",
+    "home.c3.h": "Fingerprint <span class=\"fx\">g<sub>ij</sub></span>",
+    "home.c3.p": "Genus of every subchain between <span class=\"fx\">i</span> and <span class=\"fx\">j</span>. The full map of the internal topology.",
+    "home.c4.h": "Diagrams",
+    "home.c4.p": "Arc, disk, classical and double-line — the representations used in the paper, exportable as SVG.",
+    "home.foot": "Python translation and web version of the original McGenus.",
+    "home.foot.test": "engine self-test",
+    "home.capArc": "Arc diagram of a structure with a pseudoknot ({n} nt, <b>genus {g}</b>). The blue arcs do not cross each other; the orange ones cut across them — and it is that interlocking that makes it impossible to draw the structure in the plane.",
+
+    "app.h.input": "Structure or sequence",
+    "app.ph.seq": "Paste an RNA sequence (A, C, G, U)\nor drop a .ct / .bpseq / dot-bracket / FASTA file here.\n\nWith a structure the analysis is instant.\nWith a sequence alone, prediction is required (slower).",
+    "app.drop": "drop the file to import it",
+    "app.btn.file": "import file…",
+    "app.btn.exStruct": "example: structure",
+    "app.btn.exSeq": "example: sequence",
+    "app.btn.runStruct": "Analyse the structure",
+    "app.h.fold": "Structure prediction",
+    "app.lb.genpen": "genus penalty (µ)",
+    "app.lb.maxgenus": "maximum genus",
+    "app.lb.nsub": "no. of suboptimals",
+    "app.lb.sph": "MC steps / helix",
+    "app.opt.sph1000": "1000 (recommended)",
+    "app.opt.sph3000": "3000 (as the original)",
+    "app.btn.runFold": "Predict the structure",
+    "app.btn.abort": "Stop",
+    "app.h.come": "How it works",
+    "app.come1": "<b>Genus, trace, fingerprint and diagrams</b> run entirely here in the browser, in JavaScript: they are instant and need no server.",
+    "app.come2": "<b>Structure prediction</b> is a different matter: it runs the actual McGenus Python code in the browser through Pyodide (~15 MB downloaded on the first prediction, then cached). Hence the limit to short sequences.",
+
+    "app.h.ris": "Result",
+    "app.lb.dbn": "dot-bracket notation",
+    "app.h.rank": "Suboptimal structures",
+    "app.th.rank": "rank", "app.th.F": "F (kcal/mol)",
+    "app.th.genus": "genus", "app.th.pairs": "pairs",
+    "app.h.dig": "Diagrams",
+    "app.tab.arc": "arc", "app.tab.disk": "disk",
+    "app.tab.classical": "classical", "app.tab.double_line": "double line",
+    "app.h.tp": "Two-point genus",
+    "app.tp.desc": "genus of the subchain between <b id=\"tpI\">1</b> and <b id=\"tpJ\">1</b>",
+    "app.tp.all": "whole chain",
+    "app.lb.tpi": "left endpoint i", "app.lb.tpj": "right endpoint j",
+    "app.tp.cap": "Moving the sliders reads the genus of any stretch of the chain, that is the (i, j) entry of the fingerprint matrix. With i = 1 you recover the genus trace.",
+    "app.h.trace": "Genus trace",
+    "app.h.fp": "Fingerprint matrix",
+    "app.st.genus": "genus", "app.st.len": "length",
+    "app.st.F": "F kcal/mol", "app.st.pairs": "pairs", "app.st.hel": "helipoints",
+    "app.dl.dbn": "dot-bracket", "app.dl.trace": "trace (CSV)",
+    "app.dl.fp": "fingerprint (CSV)", "app.dl.svg": "download SVG",
+    "app.res": "residues", "app.pairsIn": "internal pairs",
+
+    "msg.noSeq": "No sequence recognised.",
+    "msg.multi": "The file holds {n} records: the first one is used (<b>{nome}</b>). Load the others separately.",
+    "msg.conStruct": "already contains a structure ({n} pairs): analysis is instant.",
+    "msg.soloSeq": "sequence only: prediction required.",
+    "msg.troppoLunga": "<b>{n} nt: too long for the browser.</b> Beyond {max} nt prediction would take too long. Download the Python package and run it locally; topological analysis remains available here if you load an already determined structure.",
+    "msg.stima": "{n} nt. The first prediction downloads ~15 MB (Pyodide), then it stays cached. Rough estimate: {t}.",
+    "msg.stima.veloce": "a few seconds",
+    "msg.stima.medio": "about a minute",
+    "msg.stima.lento": "several minutes",
+    "msg.daStruttura": "Topology of the <b>imported structure</b>: no prediction was run. This is the useful case for comparing experimental data with predictions.",
+    "msg.interrotta": "Prediction stopped after {t}.",
+    "msg.avvisi": "<b>Warnings about the sequence</b>",
+    "fase.eliche": "generating helices…",
+    "fase.compatibilita": "compatibility matrix…",
+    "fase.montecarlo": "Monte Carlo",
+    "fase.fingerprint": "fingerprint matrix…",
+    "fase.avvio": "starting…",
+    "prog.inCorso": "prediction running…",
+
+    "dia.arc": "Arc (stretching) diagram: the backbone is a straight line and each base pair an arc. Crossing arcs are pseudoknots and contribute to the genus.",
+    "dia.disk": "Disk diagram: bases lie on the circle and pairs are chords. The genus is the least number of handles of the surface in which the diagram embeds without crossings.",
+    "dia.classical": "Classical diagram: a relaxed layout reproducing the usual drawing with stems and loops; crossing contacts remain visible.",
+    "dia.double_line": "Double-line (fatgraph) notation: each strand is doubled into a ribbon. Counting vertices, edges and faces gives χ = V − E + F = 2 − 2g − p.",
+    "cap.trace": "Genus of the subchain between the first and the i-th residue.",
+    "cap.traceEns": "Genus of the subchain between the first and the i-th residue. As in Fig. 6 of the paper the trace is a <b>statistical ensemble</b>: min–max band over the suboptimals, dashed = mean, orange = mode, thick line = selected structure.",
+    "cap.fp": "Genus of the subchain between residue i (row) and j (column). Maximum value: {g}. Hover to read g(i,j).",
+
+    "bib.tit": "References",
+    "bib.tag": "The theoretical and computational works the method rests on, in the order the line of research developed.",
+    "bib.nota": 'A selection from the bibliography of <a href="https://doi.org/10.1007/s10441-025-09500-9" target="_blank" rel="noopener">Cangiotti &amp; Grasso (2025)</a>, restricted to the theoretical and computational line leading to McGenus and its topological extensions. Highlighted works are those directly implemented in this software.',
+    "bib.s1": "Planar diagrams and matrix models",
+    "bib.s1i": "The method originates in theoretical physics: the idea that a diagram can be classified by genus comes from the 1/N expansion of gauge theories.",
+    "bib.s2": "From matrix models to RNA folding",
+    "bib.s2i": "Orland and Zee carry the 1/N expansion over to RNA: the genus becomes the parameter ordering pseudoknots by complexity.",
+    "bib.s3": "Topological classification and prediction algorithms",
+    "bib.s3i": "Theory becomes software: from classifying structures to the algorithms that predict them, up to McGenus.",
+    "bib.s4": "Combinatorics and topological theory of RNA",
+    "bib.s4i": "The mathematical side: spaces of structures, filtrations by genus, topological recursion on chord diagrams.",
+    "bib.s5": "Genus trace, fingerprint and comparative analysis",
+    "bib.s5i": "The generalisations of the genus to a function of position along the chain, and the systematic comparison between prediction and experiment.",
+    "bib.s6": "Pseudoknots, structural context and tools",
+    "bib.s6i": "The biological surroundings and related tools for pseudoknots and structure representation.",
+    "bib.p.orland": "The founding work: the RNA partition function as a matrix integral.",
+    "bib.p.mcgenus": "The original C++ software: parallel tempering over helipoints with a genus penalty. It is the code translated in this version.",
+    "bib.p.turner": "The Turner energy rules used by the model.",
+    "bib.p.zajac": "Introduces the genus trace and the fingerprint matrix, both implemented here.",
+    "bib.p.rubach": "The database of experimental genus values used as reference in the 2025 comparison.",
+    "bib.p.cg": "Compares McGenus predictions with experimental genus values over 1147 sequences; it is the work behind this version.",
+  },
+};
+
+const CHIAVE_MEM = "mcgenus.lingua";
+
+/** Lingua corrente: memorizzata, altrimenti dedotta dal browser. */
+export function linguaCorrente() {
+  const memo = localStorage.getItem(CHIAVE_MEM);
+  if (memo === "it" || memo === "en") return memo;
+  return (navigator.language || "en").toLowerCase().startsWith("it") ? "it" : "en";
+}
+
+/** Testo tradotto; {segnaposto} sostituiti da ``vars``. */
+export function t(chiave, vars) {
+  const l = linguaCorrente();
+  let s = (DIZ[l] && DIZ[l][chiave]) ?? DIZ.it[chiave] ?? chiave;
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v);
+  return s;
+}
+
+/** Applica le traduzioni a tutti gli elementi con data-i18n. */
+export function applica() {
+  const l = linguaCorrente();
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.innerHTML = t(el.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-attr]").forEach(el => {
+    for (const coppia of el.dataset.i18nAttr.split(",")) {
+      const [attr, chiave] = coppia.split(":").map(s => s.trim());
+      el.setAttribute(attr, t(chiave));
+    }
+  });
+  const tit = document.querySelector("[data-i18n-title]");
+  if (tit) document.title = t(tit.dataset.i18nTitle);
+  document.dispatchEvent(new CustomEvent("linguacambiata", { detail: { lingua: l } }));
+}
+
+/** Collega il pulsante di cambio lingua e applica la lingua iniziale. */
+export function init(idPulsante = "btnLingua") {
+  const b = document.getElementById(idPulsante);
+  if (b) {
+    b.onclick = () => {
+      localStorage.setItem(CHIAVE_MEM, linguaCorrente() === "it" ? "en" : "it");
+      applica();
+      b.textContent = t("lingua.altra");
+    };
+  }
+  applica();
+  if (b) b.textContent = t("lingua.altra");
+}
