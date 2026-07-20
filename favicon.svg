@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!--
+    Diagramma a corde, come la figura di copertina, ridotto all'essenziale:
+    a 16 px ogni dettaglio in piu' diventa una macchia. Restano il cerchio,
+    due corde che si incrociano (arancio, lo pseudonodo) e una annidata (blu).
+    Il tratto e' spesso di proposito, per reggere la riduzione.
+  -->
+  <style>
+    .anello { stroke: #6b7076; }
+    @media (prefers-color-scheme: dark) { .anello { stroke: #9aa3ac; } }
+  </style>
+  <circle class="anello" cx="16" cy="16" r="12.5" fill="none" stroke-width="2"/>
+  <!-- corde incrociate: l'intreccio che alza il genus -->
+  <path d="M6.6 8.2 L25.4 23.8" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M25.4 8.2 L6.6 23.8" stroke="#D55E00" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- corda annidata -->
+  <path d="M9 22.9 Q16 13 23 22.9" stroke="#0072B2" stroke-width="2.6"
+        fill="none" stroke-linecap="round"/>
+</svg>
