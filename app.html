@@ -17,6 +17,12 @@
       --line:#2c3238; --accent:#6ea8e0; --accent2:#e08a5c;
       --mcg-backbone:#7d858d; --mcg-base:#c3c8cd; --mcg-label:#98a0a8; }
   }
+  /* su schermo stretto il tema resta scuro: si legge meglio */
+  @media (max-width:760px){
+    :root{ --bg:#0e1114; --panel:#171b20; --ink:#eceae5; --muted:#98a0a8;
+      --line:#252b32; --accent:#56B4E9; --accent2:#E69F00;
+      --mcg-backbone:#6e767e; --mcg-base:#c3c8cd; --mcg-label:#98a0a8; }
+  }
   *{box-sizing:border-box}
   html,body{max-width:100%; overflow-x:hidden}
   body{margin:0; background:var(--bg); color:var(--ink);
@@ -131,6 +137,7 @@
       border:1px solid currentColor;border-radius:99px;padding:1px 7px;vertical-align:2px">BETA 2026</span></h1></a>
   <span class="sub" data-i18n="hd.tagApp"></span>
   <span class="cite" data-i18n="hd.attrApp"></span>
+  <a href="./teoria.html" style="font-size:12px" data-i18n="nav.teoria"></a>
   <a href="./bibliografia.html" style="font-size:12px" data-i18n="nav.biblio"></a>
   <button class="lang" id="btnLingua" type="button">English</button>
 </header>

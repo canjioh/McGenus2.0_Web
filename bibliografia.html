@@ -15,6 +15,12 @@
     :root{ --bg:#14171a; --panel:#1b1f23; --ink:#e8e6e1; --muted:#98a0a8;
       --line:#2c3238; --accent:#6ea8e0; --accent2:#e08a5c; }
   }
+  /* su schermo stretto il tema resta scuro: si legge meglio */
+  @media (max-width:760px){
+    :root{ --bg:#0e1114; --panel:#171b20; --ink:#eceae5; --muted:#98a0a8;
+      --line:#252b32; --accent:#56B4E9; --accent2:#E69F00;
+      --mcg-backbone:#6e767e; --mcg-base:#c3c8cd; --mcg-label:#98a0a8; }
+  }
   *{box-sizing:border-box}
   html,body{max-width:100%; overflow-x:hidden}
   body{margin:0; background:var(--bg); color:var(--ink);
@@ -51,6 +57,8 @@
 <header><div class="wrap">
   <p class="back" style="display:flex;align-items:center;gap:14px">
     <a href="./index.html" data-i18n="nav.home">← McGenus Web</a>
+    <a href="./teoria.html" data-i18n="nav.teoria"></a>
+    <a href="./app.html" data-i18n="nav.software"></a>
     <button class="lang" id="btnLingua" type="button" style="margin-left:auto">English</button>
   </p>
   <h1 data-i18n="bib.tit">Bibliografia</h1>
@@ -212,7 +220,7 @@
   <a href="./index.html" data-i18n="nav.home"></a> &nbsp;·&nbsp; <a href="./app.html" data-i18n="nav.software"></a>
 </div></footer>
 <script type="module">
-import { init } from "./js/i18n.js?v=6a081f01";
+import { init } from "./js/i18n.js?v=94919553";
 init();
 </script>
 </body>

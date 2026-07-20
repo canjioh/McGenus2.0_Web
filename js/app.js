@@ -4,7 +4,7 @@ import { genusOfArcs, genusTrace, fingerprintMatrix, twoPointGenus } from "./gen
 import * as fmt from "./formats.js?v=00380e18";
 import * as dia from "./diagrams.js?v=dd54fed5";
 import * as fold from "./fold.js?v=ba91eb78";
-import { init as initLingua, t, linguaCorrente } from "./i18n.js?v=6a081f01";
+import { init as initLingua, t, linguaCorrente } from "./i18n.js?v=94919553";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c =>

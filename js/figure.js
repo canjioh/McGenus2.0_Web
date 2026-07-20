@@ -49,9 +49,7 @@ export function figPseudonodo() {
   const toro = svg(96, 74, `
     <ellipse cx="48" cy="37" rx="40" ry="25" fill="none" stroke="${ARA}" stroke-width="1.9"/>
     <path d="M28 33 q20 15 40 0" fill="none" stroke="${ARA}" stroke-width="1.7"/>
-    <path d="M31 36 q17 -11 34 0" fill="none" stroke="${ARA}" stroke-width="1.7"/>
-    <ellipse cx="48" cy="37" rx="13" ry="7" fill="none" stroke="${ARA}"
-             stroke-width="1.3" opacity=".45"/>`);
+    <path d="M31 36 q17 -11 34 0" fill="none" stroke="${ARA}" stroke-width="1.7"/>`);
   return { svg: `<div style="display:flex;align-items:center;gap:14px">
       <div style="flex:1.6">${diag}</div><div style="flex:1">${toro}</div></div>`,
     genus: genusOfArcs(p, 12) };
@@ -136,4 +134,39 @@ export function figGerarchia() {
       </div>`;
   }).join("");
   return `<div style="display:flex;gap:12px;align-items:flex-start">${celle}</div>`;
+}
+
+
+/**
+ * Copertina: diagramma a disco su grande formato.
+ * Le corde che si intersecano sono in arancio — la topologia si legge a colpo
+ * d'occhio, senza bisogno di didascalie.
+ */
+export function figCopertina(pairs, n, size = 520) {
+  const cx = size / 2, cy = size / 2, R = size / 2 - 26;
+  const pt = i => {
+    const a = -Math.PI / 2 + 2 * Math.PI * i / Math.max(n, 1);
+    return [cx + R * Math.cos(a), cy + R * Math.sin(a)];
+  };
+  const incrocia = (p, q) => (p[0] < q[0] && q[0] < p[1] && p[1] < q[1]) ||
+                             (q[0] < p[0] && p[0] < q[1] && q[1] < p[1]);
+  let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none"
+            stroke="#ffffff22" stroke-width="1.2"/>`;
+  pairs.forEach((p, k) => {
+    const inc = pairs.some(q => q !== p && incrocia(p, q));
+    const [xa, ya] = pt(p[0]), [xb, yb] = pt(p[1]);
+    let d = Math.abs(p[1] - p[0]) / n; d = Math.min(d, 1 - d);
+    const pull = Math.max(1 - 1.6 * d, -0.1);
+    const qx = cx + ((xa + xb) / 2 - cx) * pull;
+    const qy = cy + ((ya + yb) / 2 - cy) * pull;
+    s += `<path class="corda" style="--i:${k}" d="M ${xa.toFixed(1)} ${ya.toFixed(1)}
+           Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${xb.toFixed(1)} ${yb.toFixed(1)}"
+           fill="none" stroke="${inc ? ARA : BLU}" stroke-width="1.7"
+           opacity="${inc ? .95 : .6}"/>`;
+  });
+  for (let i = 0; i < n; i++) {
+    const [x, y] = pt(i);
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#ffffff55"/>`;
+  }
+  return svg(size, size, s);
 }
