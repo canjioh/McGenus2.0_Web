@@ -9,6 +9,28 @@ import { genusOfArcs, genusTrace, fingerprintMatrix } from "./genus.js?v=5e2922f
 
 const BLU = "#0072B2", ARA = "#D55E00", GRIGIO = "var(--mcg-backbone,#9aa0a6)";
 
+const incrocia = (p, q) => (p[0] < q[0] && q[0] < p[1] && p[1] < q[1]) ||
+                           (q[0] < p[0] && p[0] < q[1] && q[1] < p[1]);
+
+/**
+ * Colorazione greedy del grafo degli incroci.
+ * Il criterio "incrocia qualcosa" appiattisce: in una struttura con due
+ * pseudonodi consecutivi ogni corda incrocia qualcosa e finirebbe dello stesso
+ * colore. Col livello, le eliche che non si incrociano fra loro lo condividono
+ * e l'alternanza rende leggibile l'interlacciamento.
+ */
+function livelli(pairs) {
+  const lv = new Map();
+  for (const p of pairs) {
+    const usati = new Set();
+    for (const [k, v] of lv) if (incrocia(p, k.split(",").map(Number))) usati.add(v);
+    let l = 0;
+    while (usati.has(l)) l++;
+    lv.set(p.join(","), l);
+  }
+  return lv;
+}
+
 const svg = (w, h, corpo, extra = "") =>
   `<svg viewBox="0 0 ${w} ${h}" width="100%" ${extra} aria-hidden="true"
         style="display:block;overflow:visible">${corpo}</svg>`;
@@ -18,17 +40,16 @@ function archi(pairs, n, W = 300, H = 74, sw = 1.9) {
   const m = 8, iw = W - 2 * m, passo = iw / Math.max(n - 1, 1);
   const base = H - 12;
   const X = i => m + i * passo;
-  const incrocia = (p, q) => (p[0] < q[0] && q[0] < p[1] && p[1] < q[1]) ||
-                             (q[0] < p[0] && p[0] < q[1] && q[1] < p[1]);
+  const lv = livelli(pairs);
   let s = `<line x1="${X(0)}" y1="${base}" x2="${X(n-1)}" y2="${base}"
             stroke="${GRIGIO}" stroke-width="1.3"/>`;
   for (const p of pairs) {
-    const inc = pairs.some(q => q !== p && incrocia(p, q));
+    const inc = lv.get(p.join(",")) % 2 === 1;
     const xa = X(p[0]), xb = X(p[1]);
     const h = Math.min((xb - xa) / 2, base - 8);
     s += `<path d="M ${xa} ${base} Q ${(xa+xb)/2} ${base-2*h} ${xb} ${base}"
            fill="none" stroke="${inc ? ARA : BLU}" stroke-width="${sw}"
-           stroke-linecap="round" opacity="${inc ? 1 : .85}"/>`;
+           stroke-linecap="round" opacity="${inc ? 1 : .8}"/>`;
   }
   for (let i = 0; i < n; i++)
     s += `<circle cx="${X(i)}" cy="${base}" r="1.7" fill="${GRIGIO}"/>`;
@@ -148,12 +169,11 @@ export function figCopertina(pairs, n, size = 520) {
     const a = -Math.PI / 2 + 2 * Math.PI * i / Math.max(n, 1);
     return [cx + R * Math.cos(a), cy + R * Math.sin(a)];
   };
-  const incrocia = (p, q) => (p[0] < q[0] && q[0] < p[1] && p[1] < q[1]) ||
-                             (q[0] < p[0] && p[0] < q[1] && q[1] < p[1]);
+  const lv = livelli(pairs);
   let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none"
             stroke="#ffffff22" stroke-width="1.2"/>`;
   pairs.forEach((p, k) => {
-    const inc = pairs.some(q => q !== p && incrocia(p, q));
+    const inc = lv.get(p.join(",")) % 2 === 1;
     const [xa, ya] = pt(p[0]), [xb, yb] = pt(p[1]);
     let d = Math.abs(p[1] - p[0]) / n; d = Math.min(d, 1 - d);
     const pull = Math.max(1 - 1.6 * d, -0.1);
@@ -162,7 +182,7 @@ export function figCopertina(pairs, n, size = 520) {
     s += `<path class="corda" style="--i:${k}" d="M ${xa.toFixed(1)} ${ya.toFixed(1)}
            Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${xb.toFixed(1)} ${yb.toFixed(1)}"
            fill="none" stroke="${inc ? ARA : BLU}" stroke-width="1.7"
-           opacity="${inc ? .95 : .6}"/>`;
+           opacity="${inc ? .95 : .62}"/>`;
   });
   for (let i = 0; i < n; i++) {
     const [x, y] = pt(i);
