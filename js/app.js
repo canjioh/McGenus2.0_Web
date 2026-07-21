@@ -353,12 +353,29 @@ function disegnaFingerprint() {
     const j = Math.floor((e.clientX - r.left) * sc / cell);
     const i = Math.floor((e.clientY - r.top) * sc / cell);
     const tip = $("#fpTip");
-    if (i >= 0 && j >= 0 && i < n && j < n && j >= i) {
-      tip.style.display = "block";
-      tip.style.left = (e.clientX - r.left + 14) + "px";
-      tip.style.top = (e.clientY - r.top + 10) + "px";
-      tip.textContent = `g(${i+1}, ${j+1}) = ${FP[i][j]}`;
-    } else tip.style.display = "none";
+    if (!(i >= 0 && j >= 0 && i < n && j < n && j >= i)) {
+      tip.style.display = "none";
+      return;
+    }
+    // Il testo va scritto prima di misurare il riquadro.
+    tip.textContent = `g(${i+1}, ${j+1}) = ${FP[i][j]}`;
+    tip.style.display = "block";
+    // Il riquadro si ribalta a sinistra del cursore quando uscirebbe dal
+    // contenitore: essendo questo a overflow nascosto, altrimenti il valore
+    // resta tagliato proprio sulle colonne di destra, le piu' interessanti.
+    // Le coordinate sono relative al contenitore posizionato (#fpWrap), non
+    // al canvas, che e' rientrato per via del padding.
+    const box = tip.offsetParent || cv.parentElement;
+    const br = box.getBoundingClientRect();
+    const m = 8;
+    const px = e.clientX - br.left - box.clientLeft;
+    const py = e.clientY - br.top - box.clientTop;
+    let x = px + 14;
+    if (x + tip.offsetWidth > box.clientWidth - m) x = px - tip.offsetWidth - 14;
+    let y = py + 10;
+    if (y + tip.offsetHeight > box.clientHeight - m) y = py - tip.offsetHeight - 10;
+    tip.style.left = Math.max(m, x) + "px";
+    tip.style.top  = Math.max(m, y) + "px";
   };
   cv.onmouseleave = () => $("#fpTip").style.display = "none";
 }
